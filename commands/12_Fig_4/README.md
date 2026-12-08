@@ -15,3 +15,13 @@ Redraw with the bundled input data.
 ```bash
 python code/run_table.py --plot figure4
 ```
+
+To draw the archived coordinates directly, run:
+
+```bash
+python figures/figure_generation_scripts/gen_fig4_gap_tsne.py redraw \
+  --coordinates results/12_Fig_4/final/tsne_coordinates.npz \
+  --output outputs/figure4-archived
+```
+
+Recomputing t-SNE from features can yield different coordinates across platforms. Use the archived coordinates for the archived projection.

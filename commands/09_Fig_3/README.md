@@ -15,3 +15,11 @@ Redraw with the bundled input data.
 ```bash
 python code/run_table.py --plot figure3
 ```
+
+To plot the archived historical accuracy and time coordinates directly, run:
+
+```bash
+python figures/figure_generation_scripts/gen_fig3_threshold.py \
+  --historical-sweep results/09_Fig_3/final/historical_threshold_sweep.csv \
+  --output outputs/figure3-historical
+```

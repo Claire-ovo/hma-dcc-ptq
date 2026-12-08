@@ -101,8 +101,6 @@ def project(args):
     from sklearn.manifold import TSNE
     import torch
     import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
 
     features = torch.load(args.features / 'paired_gap_features.pt', map_location='cpu', weights_only=True)
     labels = np.asarray([r['class_id'] for r in read_json(args.features / 'inputs.json')['inputs']])
@@ -121,6 +119,26 @@ def project(args):
         'iterations': int(solver.n_iter_), 'kl_divergence': float(solver.kl_divergence_),
         'argv': sys.argv,
     }, indent=2) + '\n')
+    plot_coordinates(xy, labels, args.output)
+
+
+def redraw(args):
+    import numpy as np
+
+    with np.load(args.coordinates) as data:
+        xy = np.stack([data['fp32'], data['w2a2']])
+        labels = data['labels']
+    if xy.shape != (2, 500, 2) or labels.shape != (500,) or not np.isfinite(xy).all():
+        raise ValueError('Invalid archived t-SNE coordinates')
+    args.output.mkdir(parents=True, exist_ok=False)
+    plot_coordinates(xy, labels, args.output)
+
+
+def plot_coordinates(xy, labels, output):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+
     figure, axes = plt.subplots(1, 2, figsize=(7.1, 3.3), layout='constrained')
     colors = plt.get_cmap('tab10')
     for axis, values, title in zip(axes, xy, ('FP32 features', 'HMA-DCC W2A2 features')):
@@ -130,7 +148,7 @@ def project(args):
         axis.set(title=title, xlabel='t-SNE dimension 1', ylabel='t-SNE dimension 2', xticks=[], yticks=[])
     axes[1].legend(title='Class', bbox_to_anchor=(1.02, 1), loc='upper left')
     for extension in ('pdf', 'png'):
-        figure.savefig(args.output / f'figure4_gap_tsne.{extension}', dpi=300)
+        figure.savefig(output / f'figure4_gap_tsne.{extension}', dpi=300)
     plt.close(figure)
 
 
@@ -148,8 +166,11 @@ def main():
     cpu.add_argument('--output', required=True, type=Path)
     cpu.add_argument('--seed', type=int, default=42)
     cpu.add_argument('--perplexity', type=float, default=30)
+    saved = commands.add_parser('redraw')
+    saved.add_argument('--coordinates', required=True, type=Path)
+    saved.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
-    (extract if args.stage == 'extract' else project)(args)
+    {'extract': extract, 'project': project, 'redraw': redraw}[args.stage](args)
 
 
 if __name__ == '__main__':
