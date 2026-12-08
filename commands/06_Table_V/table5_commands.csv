@@ -1,0 +1,4 @@
+experiment_id,architecture,seed,command_type,run_id,reference_top1,command,parameters,note
+table5.dynamic,resnet18,1005,recorded-command,06_resnet18_hmadcc_dynamic_seed1005,52.532,python code/run_table.py --experiment table5.dynamic --seed 1005,reproduction/configs/run_profiles.json,
+table5.fixed10000,resnet18,1005,recorded-command,06_resnet18_hmadcc_fixed10000_seed1005,52.668,python code/run_table.py --experiment table5.fixed10000 --seed 1005,reproduction/configs/run_profiles.json,
+table5.fixed20000,resnet18,1005,recorded-command,06_resnet18_hmadcc_fixed20000_seed1005,53.078,python code/run_table.py --experiment table5.fixed20000 --seed 1005,reproduction/configs/run_profiles.json,

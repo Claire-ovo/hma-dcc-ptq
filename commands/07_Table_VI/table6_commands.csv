@@ -1,0 +1,5 @@
+experiment_id,architecture,seed,command_type,run_id,reference_top1,command,parameters,note
+table6.hma,resnet18,1005,recorded-command,07_resnet18_hmadcc_seed1005,52.51,python code/run_table.py --experiment table6.hma --seed 1005,reproduction/configs/run_profiles.json,
+table6.hma-infonce,resnet18,1005,recorded-command,07_resnet18_hmadcc_hma-infonce_seed1005,52.532,python code/run_table.py --experiment table6.hma-infonce --seed 1005,reproduction/configs/run_profiles.json,
+table6.random,resnet18,1005,recorded-command,07_resnet18_hmadcc_random_seed1005,52.502,python code/run_table.py --experiment table6.random --seed 1005,reproduction/configs/run_profiles.json,
+table6.uniform,resnet18,1005,recorded-command,07_resnet18_hmadcc_uniform_seed1005,52.728,python code/run_table.py --experiment table6.uniform --seed 1005,reproduction/configs/run_profiles.json,

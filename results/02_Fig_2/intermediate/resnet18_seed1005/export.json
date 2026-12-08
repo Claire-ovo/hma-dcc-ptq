@@ -1,0 +1,118 @@
+{
+  "purpose": "reproduced_Figure2_data_not_a_claim_of_paper_numeric_identity",
+  "architecture": "resnet18",
+  "seed": 1005,
+  "precision": "W2A2",
+  "threshold": 0.4,
+  "probes_per_convolution": 20,
+  "aggregation": "abs(mean(z_H_z)) per convolution, then maximum within full hierarchical block prefix; saved min-max normalization with epsilon1e-8",
+  "source_run": "FORMAL_TableI_HMA_R18_W2A2_seed1005_v1",
+  "blocks": [
+    {
+      "block_index": 0,
+      "unit": "model.conv1",
+      "curvature_raw": 2265.5399505615233,
+      "perturbation_raw": 0.030309418216347694,
+      "curvature_normalized": 0.2745395544910363,
+      "perturbation_normalized": 0.000909383930945004,
+      "hma_score": 0.2745395544910363,
+      "sensitive": false,
+      "category": "robust"
+    },
+    {
+      "block_index": 1,
+      "unit": "model.layer1.0",
+      "curvature_raw": 3116.074053955078,
+      "perturbation_raw": 0.20197273790836334,
+      "curvature_normalized": 0.813944653797264,
+      "perturbation_normalized": 0.015243799271861045,
+      "hma_score": 0.813944653797264,
+      "sensitive": true,
+      "category": "curvature_only"
+    },
+    {
+      "block_index": 2,
+      "unit": "model.layer1.1",
+      "curvature_raw": 1832.645908355713,
+      "perturbation_raw": 0.15735197067260742,
+      "curvature_normalized": 0.0,
+      "perturbation_normalized": 0.011517827925534966,
+      "hma_score": 0.011517827925534966,
+      "sensitive": false,
+      "category": "robust"
+    },
+    {
+      "block_index": 3,
+      "unit": "model.layer2.0",
+      "curvature_raw": 3361.129815673828,
+      "perturbation_raw": 0.05565456300973892,
+      "curvature_normalized": 0.9693579722733393,
+      "perturbation_normalized": 0.0030257814991380395,
+      "hma_score": 0.9693579722733393,
+      "sensitive": true,
+      "category": "curvature_only"
+    },
+    {
+      "block_index": 4,
+      "unit": "model.layer2.1",
+      "curvature_raw": 2050.076333618164,
+      "perturbation_raw": 0.06279660016298294,
+      "curvature_normalized": 0.13789344796750513,
+      "perturbation_normalized": 0.0036221635749276123,
+      "hma_score": 0.13789344796750513,
+      "sensitive": false,
+      "category": "robust"
+    },
+    {
+      "block_index": 5,
+      "unit": "model.layer3.0",
+      "curvature_raw": 2514.7714416503904,
+      "perturbation_raw": 0.02522227354347706,
+      "curvature_normalized": 0.4326011027166031,
+      "perturbation_normalized": 0.0004845916994357595,
+      "hma_score": 0.4326011027166031,
+      "sensitive": true,
+      "category": "curvature_only"
+    },
+    {
+      "block_index": 6,
+      "unit": "model.layer3.1",
+      "curvature_raw": 1871.8391326904298,
+      "perturbation_raw": 0.03024616278707981,
+      "curvature_normalized": 0.024856175643102885,
+      "perturbation_normalized": 0.0009041019079868056,
+      "hma_score": 0.024856175643102885,
+      "sensitive": false,
+      "category": "robust"
+    },
+    {
+      "block_index": 7,
+      "unit": "model.layer4.0",
+      "curvature_raw": 3409.446173095703,
+      "perturbation_raw": 0.019418993964791298,
+      "curvature_normalized": 0.9999999999936581,
+      "perturbation_normalized": 0.0,
+      "hma_score": 0.9999999999936581,
+      "sensitive": true,
+      "category": "curvature_only"
+    },
+    {
+      "block_index": 8,
+      "unit": "model.layer4.1",
+      "curvature_raw": 3219.4253540039062,
+      "perturbation_raw": 11.995025634765625,
+      "curvature_normalized": 0.8794896073080469,
+      "perturbation_normalized": 0.9999999991649692,
+      "hma_score": 0.9999999991649692,
+      "sensitive": true,
+      "category": "both"
+    }
+  ],
+  "required_Figure2_architectures": [
+    "resnet18",
+    "resnet50",
+    "mobilenetv2",
+    "mnasnet"
+  ],
+  "single_run_is_full_Figure2": false
+}

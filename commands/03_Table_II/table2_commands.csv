@@ -1,0 +1,7 @@
+experiment_id,architecture,seed,command_type,run_id,reference_top1,command,parameters,note
+table2.adaquant,resnet18,1005,configured-run,03_resnet18_adaquant_seed1005,,python code/run_table.py --experiment table2.adaquant --seed 1005,reproduction/configs/run_profiles.json,Original run used the cloud validation manifest. The configurable replay uses the group manifest and requires matching bytes.
+table2.brecq,resnet18,1005,recorded-command,03_resnet18_brecq_seed1005,41.52199935913086,python code/run_table.py --experiment table2.brecq --seed 1005,reproduction/configs/run_profiles.json,
+table2.cl,resnet18,1005,recorded-command,03_resnet18_cl_seed1005,52.465999603271484,python code/run_table.py --experiment table2.cl --seed 1005,reproduction/configs/run_profiles.json,
+table2.hma,resnet18,1005,recorded-command,03_resnet18_hmadcc_seed1005,52.532,python code/run_table.py --experiment table2.hma --seed 1005,reproduction/configs/run_profiles.json,
+table2.pd,resnet18,1005,recorded-command,03_resnet18_pd_seed1005,52.736000061035156,python code/run_table.py --experiment table2.pd --seed 1005,reproduction/configs/run_profiles.json,
+table2.qdrop,resnet18,1005,configured-run,,,python code/run_table.py --experiment table2.qdrop --seed 1005,reproduction/configs/run_profiles.json,运行归档配置

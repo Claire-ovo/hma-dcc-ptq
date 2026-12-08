@@ -1,0 +1,15 @@
+{
+  "method": "AdaQuant",
+  "architecture": "resnet18",
+  "dataset": "ImageNet-1K",
+  "weight_bits": 2,
+  "activation_bits": 2,
+  "calibration_samples": 1024,
+  "calibration_batch_size": 64,
+  "optimizer": {
+    "weight_lr": 1e-05,
+    "weight_quantizer_lr": 0.003,
+    "activation_quantizer_lr": 4e-05,
+    "bias_lr": 0.001
+  }
+}

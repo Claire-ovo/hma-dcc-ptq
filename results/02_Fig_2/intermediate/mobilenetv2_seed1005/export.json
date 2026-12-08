@@ -1,0 +1,243 @@
+{
+  "purpose": "reproduced_Figure2_data_not_a_claim_of_paper_numeric_identity",
+  "architecture": "mobilenetv2",
+  "seed": 1005,
+  "precision": "W2A2",
+  "threshold": 0.4,
+  "probes_per_convolution": 20,
+  "aggregation": "abs(mean(z_H_z)) per convolution, then maximum within full hierarchical block prefix; saved min-max normalization with epsilon1e-8",
+  "source_run": "hma_mobilenetv2_seed1005_joint_full_budget_v1",
+  "blocks": [
+    {
+      "block_index": 0,
+      "unit": "model.features.0.0",
+      "curvature_raw": 120.28630828857422,
+      "perturbation_raw": 0.17624080181121826,
+      "curvature_normalized": 0.02863950240241148,
+      "perturbation_normalized": 0.013006881823213755,
+      "hma_score": 0.02863950240241148,
+      "sensitive": false,
+      "category": "robust"
+    },
+    {
+      "block_index": 1,
+      "unit": "model.features.1",
+      "curvature_raw": 1339.7981735229491,
+      "perturbation_raw": 9.21424674987793,
+      "curvature_normalized": 0.3189985091013207,
+      "perturbation_normalized": 0.6809520596664487,
+      "hma_score": 0.6809520596664487,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 2,
+      "unit": "model.features.2",
+      "curvature_raw": 504.68224334716797,
+      "perturbation_raw": 7.226133823394775,
+      "curvature_normalized": 0.12016204110379682,
+      "perturbation_normalized": 0.534022476981644,
+      "hma_score": 0.534022476981644,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 3,
+      "unit": "model.features.3",
+      "curvature_raw": 556.6074020385743,
+      "perturbation_raw": 13.531303405761719,
+      "curvature_normalized": 0.1325251331983722,
+      "perturbation_normalized": 0.9999999992609595,
+      "hma_score": 0.9999999992609595,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 4,
+      "unit": "model.features.4",
+      "curvature_raw": 459.1274784088135,
+      "perturbation_raw": 8.348540306091309,
+      "curvature_normalized": 0.10931570440549762,
+      "perturbation_normalized": 0.6169728536471408,
+      "hma_score": 0.6169728536471408,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 5,
+      "unit": "model.features.5",
+      "curvature_raw": 199.52012119293212,
+      "perturbation_raw": 11.046005249023438,
+      "curvature_normalized": 0.04750463349931562,
+      "perturbation_normalized": 0.8163264180711718,
+      "hma_score": 0.8163264180711718,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 6,
+      "unit": "model.features.6",
+      "curvature_raw": 222.62470235824586,
+      "perturbation_raw": 11.892489433288574,
+      "curvature_normalized": 0.05300570604202967,
+      "perturbation_normalized": 0.878885021401302,
+      "hma_score": 0.878885021401302,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 7,
+      "unit": "model.features.7",
+      "curvature_raw": 664.7295677185059,
+      "perturbation_raw": 7.321706295013428,
+      "curvature_normalized": 0.15826842075787967,
+      "perturbation_normalized": 0.5410856690086301,
+      "hma_score": 0.5410856690086301,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 8,
+      "unit": "model.features.8",
+      "curvature_raw": 105.92684383392334,
+      "perturbation_raw": 7.93593168258667,
+      "curvature_normalized": 0.02522059361222975,
+      "perturbation_normalized": 0.586479408301997,
+      "hma_score": 0.586479408301997,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 9,
+      "unit": "model.features.9",
+      "curvature_raw": 97.47119436264038,
+      "perturbation_raw": 7.8268890380859375,
+      "curvature_normalized": 0.02320735040282151,
+      "perturbation_normalized": 0.5784207160426587,
+      "hma_score": 0.5784207160426587,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 10,
+      "unit": "model.features.10",
+      "curvature_raw": 87.12576122283936,
+      "perturbation_raw": 7.437122344970703,
+      "curvature_normalized": 0.02074416019042838,
+      "perturbation_normalized": 0.5496153816972089,
+      "hma_score": 0.5496153816972089,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 11,
+      "unit": "model.features.11",
+      "curvature_raw": 1372.2278091430665,
+      "perturbation_raw": 4.94063663482666,
+      "curvature_normalized": 0.32671982535473426,
+      "perturbation_normalized": 0.3651149950823993,
+      "hma_score": 0.3651149950823993,
+      "sensitive": false,
+      "category": "robust"
+    },
+    {
+      "block_index": 12,
+      "unit": "model.features.12",
+      "curvature_raw": 443.71758193969725,
+      "perturbation_raw": 4.969542980194092,
+      "curvature_normalized": 0.10564669358267492,
+      "perturbation_normalized": 0.36725129086580466,
+      "hma_score": 0.36725129086580466,
+      "sensitive": false,
+      "category": "robust"
+    },
+    {
+      "block_index": 13,
+      "unit": "model.features.13",
+      "curvature_raw": 712.5665298461914,
+      "perturbation_raw": 6.58212423324585,
+      "curvature_normalized": 0.16965813594053486,
+      "perturbation_normalized": 0.4864275647082361,
+      "hma_score": 0.4864275647082361,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 14,
+      "unit": "model.features.14",
+      "curvature_raw": 4200.013903808594,
+      "perturbation_raw": 5.104421138763428,
+      "curvature_normalized": 0.9999999999976191,
+      "perturbation_normalized": 0.3772193320610015,
+      "hma_score": 0.9999999999976191,
+      "sensitive": true,
+      "category": "curvature_only"
+    },
+    {
+      "block_index": 15,
+      "unit": "model.features.15",
+      "curvature_raw": 847.6681053161622,
+      "perturbation_raw": 4.418625831604004,
+      "curvature_normalized": 0.20182507123261526,
+      "perturbation_normalized": 0.3265362863718534,
+      "hma_score": 0.3265362863718534,
+      "sensitive": false,
+      "category": "robust"
+    },
+    {
+      "block_index": 16,
+      "unit": "model.features.16",
+      "curvature_raw": 1570.018536376953,
+      "perturbation_raw": 6.6794939041137695,
+      "curvature_normalized": 0.3738126997507114,
+      "perturbation_normalized": 0.49362357702534704,
+      "hma_score": 0.49362357702534704,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 17,
+      "unit": "model.features.17",
+      "curvature_raw": 2729.993048095703,
+      "perturbation_raw": 4.381377696990967,
+      "curvature_normalized": 0.649996193015845,
+      "perturbation_normalized": 0.32378349863953776,
+      "hma_score": 0.649996193015845,
+      "sensitive": true,
+      "category": "curvature_only"
+    },
+    {
+      "block_index": 18,
+      "unit": "model.features.18.0",
+      "curvature_raw": 438.30061569213865,
+      "perturbation_raw": 0.2266412377357483,
+      "curvature_normalized": 0.10435694398383823,
+      "perturbation_normalized": 0.016731677793743946,
+      "hma_score": 0.10435694398383823,
+      "sensitive": false,
+      "category": "robust"
+    },
+    {
+      "block_index": 19,
+      "unit": "model.classifier.1",
+      "curvature_raw": 0.0,
+      "perturbation_raw": 0.0002439098752802238,
+      "curvature_normalized": 0.0,
+      "perturbation_normalized": 0.0,
+      "hma_score": 0.0,
+      "sensitive": false,
+      "category": "robust"
+    }
+  ],
+  "required_Figure2_architectures": [
+    "resnet18",
+    "resnet50",
+    "mobilenetv2",
+    "mnasnet"
+  ],
+  "single_run_is_full_Figure2": false,
+  "source_audit_kind": "full_budget_joint_run",
+  "diagnosed_linear_units_with_zero_curvature": [
+    "model.classifier.1"
+  ]
+}

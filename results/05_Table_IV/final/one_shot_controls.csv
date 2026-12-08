@@ -1,0 +1,5 @@
+routing,architecture,experiment_id
+Uniform (metric ablation),ResNet-18,table4.oneshot.resnet18
+Uniform (metric ablation),ResNet-50,table4.oneshot.resnet50
+Uniform (metric ablation),MobileNetV2,table4.oneshot.mobilenetv2
+Uniform (metric ablation),MNASNet,table4.oneshot.mnasnet

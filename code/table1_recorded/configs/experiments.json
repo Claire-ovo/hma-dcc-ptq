@@ -1,0 +1,2541 @@
+{
+  "parameters": {
+    "fp32": {
+      "batch-size": 64
+    },
+    "hma": {
+      "n-bits-w": 2,
+      "n-bits-a": 2,
+      "diagnostic-bitwidth-policy": "target",
+      "num-calibration-samples": 1024,
+      "batch-size": 64,
+      "hessian-samples": 20,
+      "hma-threshold": 0.4,
+      "routing-policy": "hma",
+      "iters-sensitive": 20000,
+      "iters-robust": 5000,
+      "infonce-lambda": 0.1,
+      "infonce-tau": 0.1,
+      "recon-weight": 0.01,
+      "rounding-lr": 0.003,
+      "recon-lr": 4e-05,
+      "b-start": 20,
+      "b-end": 2,
+      "warmup": 0.2,
+      "input-prob": 0.5,
+      "pd-lambda-denom": 0.2,
+      "pd-temperature": 7,
+      "bn-lr": 0.001,
+      "bn-constraint": 0.02,
+      "bn-iters": 500,
+      "cache-device": "cuda",
+      "protect-head": true,
+      "act-quant": true,
+      "asym": true
+    },
+    "brecq": {
+      "batch-size": 64,
+      "num-samples": 1024,
+      "weight-lr": 0.003,
+      "activation-lr": 4e-05,
+      "rounding-weight": 0.01,
+      "b-start": 20,
+      "b-end": 2,
+      "warmup": 0.2,
+      "reconstruction-batch-size": 64,
+      "initialization-samples": 64,
+      "weight-iters": 20000,
+      "activation-iters": 5000
+    },
+    "pdcl": {
+      "batch-size": 64,
+      "num-samples": 1024,
+      "weight-lr": 0.003,
+      "activation-lr": 4e-05,
+      "rounding-weight": 0.01,
+      "b-start": 20,
+      "b-end": 2,
+      "warmup": 0.2,
+      "iterations": 20000,
+      "input-prob": 0.5,
+      "activation-drop-prob": 0.5,
+      "pd-lambda-denom": 0.1,
+      "pd-temperature": 4,
+      "bn-lr": 0.001,
+      "bn-iters": 500,
+      "bn-constraint": 0.02,
+      "cl-lambda": 1,
+      "cl-temperature": 0.1,
+      "cache-device": "cuda"
+    },
+    "qdrop": {
+      "batch-size": 64,
+      "samples": 1024,
+      "steps": 20000,
+      "weight-lr": 0.003,
+      "activation-lr": 4e-05
+    },
+    "adaquant": {
+      "steps": 100
+    },
+    "oneshot": {
+      "batch_size": 64,
+      "num_samples": 1024,
+      "n_bits_w": 2,
+      "n_bits_a": 2,
+      "iters_w": 20000,
+      "weight": 0.01,
+      "weight_lr": 0.003,
+      "lr": 4e-05,
+      "warmup": 0.2,
+      "b_start": 20,
+      "b_end": 2,
+      "prob": 0.5,
+      "log_interval": 1
+    }
+  },
+  "cases": {
+    "table1.fp32.resnet18": {
+      "entry": "fp32",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table1.hma.resnet18.w4a4": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 4,
+        "n-bits-a": 4
+      }
+    },
+    "table1.brecq.resnet18.w4a4": {
+      "entry": "brecq",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.pd.resnet18.w4a4": {
+      "entry": "pd",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.cl.resnet18.w4a4": {
+      "entry": "cl",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.qdrop.resnet18.w4a4": {
+      "entry": "qdrop",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.hma.resnet18.w2a4": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 2,
+        "n-bits-a": 4
+      }
+    },
+    "table1.brecq.resnet18.w2a4": {
+      "entry": "brecq",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.pd.resnet18.w2a4": {
+      "entry": "pd",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.cl.resnet18.w2a4": {
+      "entry": "cl",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.qdrop.resnet18.w2a4": {
+      "entry": "qdrop",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.hma.resnet18.w4a2": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 4,
+        "n-bits-a": 2
+      }
+    },
+    "table1.brecq.resnet18.w4a2": {
+      "entry": "brecq",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.pd.resnet18.w4a2": {
+      "entry": "pd",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.cl.resnet18.w4a2": {
+      "entry": "cl",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.qdrop.resnet18.w4a2": {
+      "entry": "qdrop",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.hma.resnet18.w2a2": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 2,
+        "n-bits-a": 2
+      }
+    },
+    "table1.brecq.resnet18.w2a2": {
+      "entry": "brecq",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.pd.resnet18.w2a2": {
+      "entry": "pd",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.cl.resnet18.w2a2": {
+      "entry": "cl",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.qdrop.resnet18.w2a2": {
+      "entry": "qdrop",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.fp32.resnet50": {
+      "entry": "fp32",
+      "arch": "resnet50",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table1.hma.resnet50.w4a4": {
+      "entry": "hma",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 4,
+        "n-bits-a": 4
+      }
+    },
+    "table1.brecq.resnet50.w4a4": {
+      "entry": "brecq",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.pd.resnet50.w4a4": {
+      "entry": "pd",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.cl.resnet50.w4a4": {
+      "entry": "cl",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.qdrop.resnet50.w4a4": {
+      "entry": "qdrop",
+      "arch": "resnet50",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.hma.resnet50.w2a4": {
+      "entry": "hma",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 2,
+        "n-bits-a": 4
+      }
+    },
+    "table1.brecq.resnet50.w2a4": {
+      "entry": "brecq",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.pd.resnet50.w2a4": {
+      "entry": "pd",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.cl.resnet50.w2a4": {
+      "entry": "cl",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.qdrop.resnet50.w2a4": {
+      "entry": "qdrop",
+      "arch": "resnet50",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.hma.resnet50.w4a2": {
+      "entry": "hma",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 4,
+        "n-bits-a": 2
+      }
+    },
+    "table1.brecq.resnet50.w4a2": {
+      "entry": "brecq",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.pd.resnet50.w4a2": {
+      "entry": "pd",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.cl.resnet50.w4a2": {
+      "entry": "cl",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.qdrop.resnet50.w4a2": {
+      "entry": "qdrop",
+      "arch": "resnet50",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.hma.resnet50.w2a2": {
+      "entry": "hma",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 2,
+        "n-bits-a": 2
+      }
+    },
+    "table1.brecq.resnet50.w2a2": {
+      "entry": "brecq",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.pd.resnet50.w2a2": {
+      "entry": "pd",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.cl.resnet50.w2a2": {
+      "entry": "cl",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.qdrop.resnet50.w2a2": {
+      "entry": "qdrop",
+      "arch": "resnet50",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.fp32.mobilenetv2": {
+      "entry": "fp32",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table1.hma.mobilenetv2.w4a4": {
+      "entry": "hma",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 4,
+        "n-bits-a": 4
+      }
+    },
+    "table1.brecq.mobilenetv2.w4a4": {
+      "entry": "brecq",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.pd.mobilenetv2.w4a4": {
+      "entry": "pd",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.cl.mobilenetv2.w4a4": {
+      "entry": "cl",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.qdrop.mobilenetv2.w4a4": {
+      "entry": "qdrop",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.hma.mobilenetv2.w2a4": {
+      "entry": "hma",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 2,
+        "n-bits-a": 4
+      }
+    },
+    "table1.brecq.mobilenetv2.w2a4": {
+      "entry": "brecq",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.pd.mobilenetv2.w2a4": {
+      "entry": "pd",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.cl.mobilenetv2.w2a4": {
+      "entry": "cl",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.qdrop.mobilenetv2.w2a4": {
+      "entry": "qdrop",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.hma.mobilenetv2.w4a2": {
+      "entry": "hma",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 4,
+        "n-bits-a": 2
+      }
+    },
+    "table1.brecq.mobilenetv2.w4a2": {
+      "entry": "brecq",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.pd.mobilenetv2.w4a2": {
+      "entry": "pd",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.cl.mobilenetv2.w4a2": {
+      "entry": "cl",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.qdrop.mobilenetv2.w4a2": {
+      "entry": "qdrop",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.hma.mobilenetv2.w2a2": {
+      "entry": "hma",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 2,
+        "n-bits-a": 2
+      }
+    },
+    "table1.brecq.mobilenetv2.w2a2": {
+      "entry": "brecq",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.pd.mobilenetv2.w2a2": {
+      "entry": "pd",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.cl.mobilenetv2.w2a2": {
+      "entry": "cl",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.qdrop.mobilenetv2.w2a2": {
+      "entry": "qdrop",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.fp32.regnetx_600mf": {
+      "entry": "fp32",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table1.hma.regnetx_600mf.w4a4": {
+      "entry": "hma",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 4,
+        "n-bits-a": 4
+      }
+    },
+    "table1.brecq.regnetx_600mf.w4a4": {
+      "entry": "brecq",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.pd.regnetx_600mf.w4a4": {
+      "entry": "pd",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.cl.regnetx_600mf.w4a4": {
+      "entry": "cl",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.qdrop.regnetx_600mf.w4a4": {
+      "entry": "qdrop",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.hma.regnetx_600mf.w2a4": {
+      "entry": "hma",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 2,
+        "n-bits-a": 4
+      }
+    },
+    "table1.brecq.regnetx_600mf.w2a4": {
+      "entry": "brecq",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.pd.regnetx_600mf.w2a4": {
+      "entry": "pd",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.cl.regnetx_600mf.w2a4": {
+      "entry": "cl",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.qdrop.regnetx_600mf.w2a4": {
+      "entry": "qdrop",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.hma.regnetx_600mf.w4a2": {
+      "entry": "hma",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 4,
+        "n-bits-a": 2
+      }
+    },
+    "table1.brecq.regnetx_600mf.w4a2": {
+      "entry": "brecq",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.pd.regnetx_600mf.w4a2": {
+      "entry": "pd",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.cl.regnetx_600mf.w4a2": {
+      "entry": "cl",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.qdrop.regnetx_600mf.w4a2": {
+      "entry": "qdrop",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.hma.regnetx_600mf.w2a2": {
+      "entry": "hma",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 2,
+        "n-bits-a": 2
+      }
+    },
+    "table1.brecq.regnetx_600mf.w2a2": {
+      "entry": "brecq",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.pd.regnetx_600mf.w2a2": {
+      "entry": "pd",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.cl.regnetx_600mf.w2a2": {
+      "entry": "cl",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.qdrop.regnetx_600mf.w2a2": {
+      "entry": "qdrop",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.fp32.regnetx_3200m": {
+      "entry": "fp32",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table1.hma.regnetx_3200m.w4a4": {
+      "entry": "hma",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 4,
+        "n-bits-a": 4
+      }
+    },
+    "table1.brecq.regnetx_3200m.w4a4": {
+      "entry": "brecq",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.pd.regnetx_3200m.w4a4": {
+      "entry": "pd",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.cl.regnetx_3200m.w4a4": {
+      "entry": "cl",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.qdrop.regnetx_3200m.w4a4": {
+      "entry": "qdrop",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.hma.regnetx_3200m.w2a4": {
+      "entry": "hma",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 2,
+        "n-bits-a": 4
+      }
+    },
+    "table1.brecq.regnetx_3200m.w2a4": {
+      "entry": "brecq",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.pd.regnetx_3200m.w2a4": {
+      "entry": "pd",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.cl.regnetx_3200m.w2a4": {
+      "entry": "cl",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.qdrop.regnetx_3200m.w2a4": {
+      "entry": "qdrop",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.hma.regnetx_3200m.w4a2": {
+      "entry": "hma",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 4,
+        "n-bits-a": 2
+      }
+    },
+    "table1.brecq.regnetx_3200m.w4a2": {
+      "entry": "brecq",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.pd.regnetx_3200m.w4a2": {
+      "entry": "pd",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.cl.regnetx_3200m.w4a2": {
+      "entry": "cl",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.qdrop.regnetx_3200m.w4a2": {
+      "entry": "qdrop",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.hma.regnetx_3200m.w2a2": {
+      "entry": "hma",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 2,
+        "n-bits-a": 2
+      }
+    },
+    "table1.brecq.regnetx_3200m.w2a2": {
+      "entry": "brecq",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.pd.regnetx_3200m.w2a2": {
+      "entry": "pd",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.cl.regnetx_3200m.w2a2": {
+      "entry": "cl",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.qdrop.regnetx_3200m.w2a2": {
+      "entry": "qdrop",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.fp32.mnasnet": {
+      "entry": "fp32",
+      "arch": "mnasnet",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table1.hma.mnasnet.w4a4": {
+      "entry": "hma",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 4,
+        "n-bits-a": 4
+      }
+    },
+    "table1.brecq.mnasnet.w4a4": {
+      "entry": "brecq",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.pd.mnasnet.w4a4": {
+      "entry": "pd",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.cl.mnasnet.w4a4": {
+      "entry": "cl",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.qdrop.mnasnet.w4a4": {
+      "entry": "qdrop",
+      "arch": "mnasnet",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 4
+      }
+    },
+    "table1.hma.mnasnet.w2a4": {
+      "entry": "hma",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 2,
+        "n-bits-a": 4
+      }
+    },
+    "table1.brecq.mnasnet.w2a4": {
+      "entry": "brecq",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.pd.mnasnet.w2a4": {
+      "entry": "pd",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.cl.mnasnet.w2a4": {
+      "entry": "cl",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.qdrop.mnasnet.w2a4": {
+      "entry": "qdrop",
+      "arch": "mnasnet",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 4
+      }
+    },
+    "table1.hma.mnasnet.w4a2": {
+      "entry": "hma",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 4,
+        "n-bits-a": 2
+      }
+    },
+    "table1.brecq.mnasnet.w4a2": {
+      "entry": "brecq",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.pd.mnasnet.w4a2": {
+      "entry": "pd",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.cl.mnasnet.w4a2": {
+      "entry": "cl",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.qdrop.mnasnet.w4a2": {
+      "entry": "qdrop",
+      "arch": "mnasnet",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 4,
+        "activation-bits": 2
+      }
+    },
+    "table1.hma.mnasnet.w2a2": {
+      "entry": "hma",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023,
+        3048,
+        4096
+      ],
+      "parameters": {
+        "n-bits-w": 2,
+        "n-bits-a": 2
+      }
+    },
+    "table1.brecq.mnasnet.w2a2": {
+      "entry": "brecq",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.pd.mnasnet.w2a2": {
+      "entry": "pd",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.cl.mnasnet.w2a2": {
+      "entry": "cl",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.qdrop.mnasnet.w2a2": {
+      "entry": "qdrop",
+      "arch": "mnasnet",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "weight-bits": 2,
+        "activation-bits": 2
+      }
+    },
+    "table1.adaquant.resnet18.w2a2": {
+      "entry": "adaquant",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ]
+    },
+    "table2.hma": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table2.brecq": {
+      "entry": "brecq",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table2.pd": {
+      "entry": "pd",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table2.cl": {
+      "entry": "cl",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table2.qdrop": {
+      "entry": "qdrop",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table2.adaquant": {
+      "entry": "adaquant",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table3.curvature": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "curvature"
+      }
+    },
+    "table4.curvature.resnet18": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "curvature"
+      }
+    },
+    "table4.curvature.resnet50": {
+      "entry": "hma",
+      "arch": "resnet50",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "curvature"
+      }
+    },
+    "table4.curvature.mobilenetv2": {
+      "entry": "hma",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "curvature"
+      }
+    },
+    "table4.curvature.mnasnet": {
+      "entry": "hma",
+      "arch": "mnasnet",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "curvature"
+      }
+    },
+    "table3.perturbation": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "perturbation"
+      }
+    },
+    "table4.perturbation.resnet18": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "perturbation"
+      }
+    },
+    "table4.perturbation.resnet50": {
+      "entry": "hma",
+      "arch": "resnet50",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "perturbation"
+      }
+    },
+    "table4.perturbation.mobilenetv2": {
+      "entry": "hma",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "perturbation"
+      }
+    },
+    "table4.perturbation.mnasnet": {
+      "entry": "hma",
+      "arch": "mnasnet",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "perturbation"
+      }
+    },
+    "table3.hma": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "hma"
+      }
+    },
+    "table4.hma.resnet18": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "hma"
+      }
+    },
+    "table4.hma.resnet50": {
+      "entry": "hma",
+      "arch": "resnet50",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "hma"
+      }
+    },
+    "table4.hma.mobilenetv2": {
+      "entry": "hma",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "hma"
+      }
+    },
+    "table4.hma.mnasnet": {
+      "entry": "hma",
+      "arch": "mnasnet",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "hma"
+      }
+    },
+    "table4.uniform.resnet18": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "uniform",
+        "iters-sensitive": 5000,
+        "iters-robust": 5000
+      }
+    },
+    "table4.oneshot.resnet18": {
+      "entry": "oneshot",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table4.uniform.resnet50": {
+      "entry": "hma",
+      "arch": "resnet50",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "uniform",
+        "iters-sensitive": 5000,
+        "iters-robust": 5000
+      }
+    },
+    "table4.oneshot.resnet50": {
+      "entry": "oneshot",
+      "arch": "resnet50",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table4.uniform.mobilenetv2": {
+      "entry": "hma",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "uniform",
+        "iters-sensitive": 5000,
+        "iters-robust": 5000
+      }
+    },
+    "table4.oneshot.mobilenetv2": {
+      "entry": "oneshot",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table4.uniform.mnasnet": {
+      "entry": "hma",
+      "arch": "mnasnet",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "uniform",
+        "iters-sensitive": 5000,
+        "iters-robust": 5000
+      }
+    },
+    "table4.oneshot.mnasnet": {
+      "entry": "oneshot",
+      "arch": "mnasnet",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table5.fixed20000": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "iters-sensitive": 20000,
+        "iters-robust": 20000
+      }
+    },
+    "table5.fixed10000": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "iters-sensitive": 10000,
+        "iters-robust": 10000
+      }
+    },
+    "table5.dynamic": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table6.uniform": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "uniform",
+        "iters-sensitive": 5000,
+        "iters-robust": 5000,
+        "infonce-lambda": 0
+      }
+    },
+    "table6.random": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "routing-policy": "random",
+        "infonce-lambda": 0
+      }
+    },
+    "table6.hma": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "infonce-lambda": 0
+      }
+    },
+    "table6.hma-infonce": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table7.no-infonce-head-off": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "protect-head": false,
+        "no-protect-head": true,
+        "infonce-lambda": 0
+      }
+    },
+    "table7.head-off": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "protect-head": false,
+        "no-protect-head": true
+      }
+    },
+    "table7.head-on": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table8.resnet50": {
+      "entry": "hma",
+      "arch": "resnet50",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table8.mobilenetv2": {
+      "entry": "hma",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table8.regnetx_600mf": {
+      "entry": "hma",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table8.regnetx_3200m": {
+      "entry": "hma",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table8.mnasnet": {
+      "entry": "hma",
+      "arch": "mnasnet",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table9.samples1024": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "num-calibration-samples": 1024
+      }
+    },
+    "table9.samples512": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "num-calibration-samples": 512
+      }
+    },
+    "table9.samples256": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "num-calibration-samples": 256
+      }
+    },
+    "table9.samples128": {
+      "entry": "hma",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {
+        "num-calibration-samples": 128
+      }
+    },
+    "figure2.resnet18": {
+      "entry": "fig2",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "figure2.resnet50": {
+      "entry": "fig2",
+      "arch": "resnet50",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "figure2.mobilenetv2": {
+      "entry": "fig2",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "figure2.mnasnet": {
+      "entry": "fig2",
+      "arch": "mnasnet",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "figure3.sweep": {
+      "entry": "fig3",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {},
+      "thresholds": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.8
+      ]
+    },
+    "figure4.features": {
+      "entry": "fig4",
+      "arch": "resnet18",
+      "seeds": [
+        1005
+      ],
+      "parameters": {}
+    },
+    "table1.bit_split.resnet18.w4a4": {
+      "entry": "bit_split",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ]
+    },
+    "table1.bit_split.resnet50.w4a4": {
+      "entry": "bit_split",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ]
+    },
+    "table1.adaquant.resnet50.w2a2": {
+      "entry": "adaquant",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ]
+    },
+    "table1.adaquant.mobilenetv2.w2a2": {
+      "entry": "adaquant",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ]
+    },
+    "table1.lapq.resnet18.w2a4": {
+      "entry": "lapq",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2
+      }
+    },
+    "table1.adaround.resnet18.w2a4": {
+      "entry": "adaround",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2
+      }
+    },
+    "table1.aciq_mix.resnet18.w4a4": {
+      "entry": "aciq_mix",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {}
+    },
+    "table1.lapq.resnet18.w4a4": {
+      "entry": "lapq",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4
+      }
+    },
+    "table1.adaround.resnet18.w4a4": {
+      "entry": "adaround",
+      "arch": "resnet18",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4
+      }
+    },
+    "table1.lapq.resnet50.w2a4": {
+      "entry": "lapq",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2
+      }
+    },
+    "table1.adaround.resnet50.w2a4": {
+      "entry": "adaround",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2
+      }
+    },
+    "table1.aciq_mix.resnet50.w4a4": {
+      "entry": "aciq_mix",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {}
+    },
+    "table1.lapq.resnet50.w4a4": {
+      "entry": "lapq",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4
+      }
+    },
+    "table1.adaround.resnet50.w4a4": {
+      "entry": "adaround",
+      "arch": "resnet50",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4
+      }
+    },
+    "table1.lapq.mobilenetv2.w2a4": {
+      "entry": "lapq",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2
+      }
+    },
+    "table1.adaround.mobilenetv2.w2a4": {
+      "entry": "adaround",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2
+      }
+    },
+    "table1.lapq.mobilenetv2.w4a4": {
+      "entry": "lapq",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4
+      }
+    },
+    "table1.adaround.mobilenetv2.w4a4": {
+      "entry": "adaround",
+      "arch": "mobilenetv2",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4
+      }
+    },
+    "table1.lapq.regnetx_600mf.w2a4": {
+      "entry": "lapq",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2
+      }
+    },
+    "table1.lapq.regnetx_600mf.w4a4": {
+      "entry": "lapq",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4
+      }
+    },
+    "table1.adaround.regnetx_600mf.w4a4": {
+      "entry": "adaround",
+      "arch": "regnetx_600mf",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4
+      }
+    },
+    "table1.lapq.regnetx_3200m.w2a4": {
+      "entry": "lapq",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2
+      }
+    },
+    "table1.lapq.regnetx_3200m.w4a4": {
+      "entry": "lapq",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4
+      }
+    },
+    "table1.adaround.regnetx_3200m.w4a4": {
+      "entry": "adaround",
+      "arch": "regnetx_3200m",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4
+      }
+    },
+    "table1.lapq.mnasnet.w2a4": {
+      "entry": "lapq",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 2
+      }
+    },
+    "table1.lapq.mnasnet.w4a4": {
+      "entry": "lapq",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4
+      }
+    },
+    "table1.adaround.mnasnet.w4a4": {
+      "entry": "adaround",
+      "arch": "mnasnet",
+      "seeds": [
+        1005,
+        1029,
+        2023
+      ],
+      "parameters": {
+        "weight-bits": 4
+      }
+    }
+  }
+}

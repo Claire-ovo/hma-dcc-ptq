@@ -1,0 +1,4 @@
+experiment_id,architecture,seed,command_type,run_id,reference_top1,command,parameters,note
+table3.curvature,resnet18,1005,recorded-command,04_resnet18_hmadcc_curvature_seed1005,52.532,python code/run_table.py --experiment table3.curvature --seed 1005,reproduction/configs/run_profiles.json,
+table3.hma,resnet18,1005,recorded-command,04_resnet18_hmadcc_seed1005,52.532,python code/run_table.py --experiment table3.hma --seed 1005,reproduction/configs/run_profiles.json,
+table3.perturbation,resnet18,1005,recorded-command,04_resnet18_hmadcc_perturbation_seed1005,51.612,python code/run_table.py --experiment table3.perturbation --seed 1005,reproduction/configs/run_profiles.json,

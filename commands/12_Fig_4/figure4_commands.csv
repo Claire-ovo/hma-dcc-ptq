@@ -1,0 +1,2 @@
+experiment_id,architecture,seed,command_type,run_id,reference_top1,command,parameters,note
+figure4.features,resnet18,1005,recorded-command,12_resnet18_hmadcc_features_seed1005,,python code/run_table.py --experiment figure4.features --seed 1005,reproduction/configs/run_profiles.json,

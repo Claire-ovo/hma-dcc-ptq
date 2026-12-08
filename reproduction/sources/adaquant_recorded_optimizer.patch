@@ -1,0 +1,44 @@
+--- a/utils/adaquant.py
++++ b/utils/adaquant.py
+@@ -40,24 +40,19 @@
+     return mse_before, mse_after
+ 
+ 
+-def adaquant(layer, cached_inps, cached_outs, test_inp, test_out, lr1=1e-4, lr2=1e-2, iters=100, progress=True, batch_size=50):
++def adaquant(layer, cached_inps, cached_outs, test_inp, test_out, lr1=1e-4, lr2=1e-2,
++             iters=100, progress=True, batch_size=50, *, weight_lr=1e-5,
++             weight_quantizer_lr=1e-3, activation_quantizer_lr=1e-1,
++             bias_lr=1e-3, step_callback=None):
+     print("\nRun adaquant")
+     mse_before = F.mse_loss(layer(test_inp), test_out)
+ 
+-    # lr_factor = 1e-2
+-    # Those hyperparameters tuned for 8 bit and checked on mobilenet_v2 and resnet50
+-    # Have to verify on other bit-width and other models
+-    lr_qpin = 1e-1#lr_factor * (test_inp.max() - test_inp.min()).item()  # 1e-1
+-    lr_qpw = 1e-3#lr_factor * (layer.weight.max() - layer.weight.min()).item()  # 1e-3
+-    lr_w = 1e-5#lr_factor * layer.weight.std().item()  # 1e-5
+-    lr_b = 1e-3#lr_factor * layer.bias.std().item()  # 1e-3
+-
+-    opt_w = torch.optim.Adam([layer.weight], lr=lr_w)
+-    if hasattr(layer, 'bias') and layer.bias is not None: opt_bias = torch.optim.Adam([layer.bias], lr=lr_b)
++    opt_w = torch.optim.Adam([layer.weight], lr=weight_lr)
++    if hasattr(layer, 'bias') and layer.bias is not None: opt_bias = torch.optim.Adam([layer.bias], lr=bias_lr)
+     opt_qparams_in = torch.optim.Adam([layer.quantize_input.running_range,
+-                                       layer.quantize_input.running_zero_point], lr=lr_qpin)
++                                       layer.quantize_input.running_zero_point], lr=activation_quantizer_lr)
+     opt_qparams_w = torch.optim.Adam([layer.quantize_weight.running_range,
+-                                      layer.quantize_weight.running_zero_point], lr=lr_qpw)
++                                      layer.quantize_weight.running_zero_point], lr=weight_quantizer_lr)
+ 
+     losses = []
+     for j in (tqdm(range(iters)) if progress else range(iters)):
+@@ -79,6 +74,8 @@
+         if hasattr(layer, 'bias') and layer.bias is not None: opt_bias.step()
+         opt_qparams_in.step()
+         opt_qparams_w.step()
++        if step_callback is not None:
++            step_callback(j + 1, idx, losses[-1], layer)
+ 
+             # if len(losses) < 10:
+             #     total_loss = loss.item()

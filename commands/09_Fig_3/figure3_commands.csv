@@ -1,0 +1,2 @@
+experiment_id,architecture,seed,command_type,run_id,reference_top1,command,parameters,note
+figure3.sweep,resnet18,1005,recorded-command,09_resnet18_hmadcc_sweep_seed1005,,python code/run_table.py --experiment figure3.sweep --seed 1005,reproduction/configs/run_profiles.json,

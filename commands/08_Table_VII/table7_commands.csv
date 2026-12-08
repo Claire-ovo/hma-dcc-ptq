@@ -1,0 +1,4 @@
+experiment_id,architecture,seed,command_type,run_id,reference_top1,command,parameters,note
+table7.head-off,resnet18,1005,recorded-command,08_resnet18_hmadcc_head-off_seed1005,52.49,python code/run_table.py --experiment table7.head-off --seed 1005,reproduction/configs/run_profiles.json,
+table7.head-on,resnet18,1005,recorded-command,08_resnet18_hmadcc_head-on_seed1005,52.532,python code/run_table.py --experiment table7.head-on --seed 1005,reproduction/configs/run_profiles.json,
+table7.no-infonce-head-off,resnet18,1005,recorded-command,08_resnet18_hmadcc_no-infonce-head-off_seed1005,52.624,python code/run_table.py --experiment table7.no-infonce-head-off --seed 1005,reproduction/configs/run_profiles.json,
