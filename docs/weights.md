@@ -1,27 +1,19 @@
-# Pretrained Weights
+# FP32 checkpoints
 
-## Not Included
+Place the checkpoints in `reproduction/weights/`, or pass the checkpoint directory to `code/run_table.py --weights-dir`. When calling `code/main_hma.py` with explicit arguments, use `--weight-path`.
 
-This anonymous release does not include pretrained weights or checkpoints. Users must provide a compatible FP32 checkpoint through `--weight-path`.
+| Architecture | Expected filename |
+| --- | --- |
+| ResNet-18 | `resnet18_imagenet.pth.tar` |
+| ResNet-50 | `resnet50_imagenet.pth.tar` |
+| MobileNetV2 | `mobilenetv2.pth.tar` |
+| RegNetX-600MF | `regnet_600m.pth.tar` |
+| RegNetX-3.2GF | `regnet_3200m.pth.tar` |
+| MNASNet | `mnasnet.pth.tar` |
 
-## Expected Format
+Use the files from the original weight backup or check the identically named [BRECQ v1.0 release assets](https://github.com/yhhhli/BRECQ/releases/tag/v1.0) against the [archived SHA-256 manifest](../reproduction/weights/weights_manifest.json). The manifest defines checkpoint identity for this release. For a backup directory or ZIP, verify the six files and copy them into place with the included script.
 
-The loader supports:
-
-- A raw PyTorch state dict.
-- A dictionary with a `state_dict` entry.
-- A dictionary with a `model` entry.
-
-## Prefix Handling
-
-If checkpoint keys start with `module.`, the prefix is removed before loading.
-
-## Mismatched Checkpoints
-
-Weights are loaded with non-strict key matching to support common checkpoint wrappers. The loader prints warnings when:
-
-- No checkpoint keys match the model.
-- A large fraction of model parameters are missing.
-- Classifier head parameters are missing.
-
-If these warnings appear, verify that `--arch` and `--weight-path` refer to the same architecture.
+```bash
+python reproduction/weights/restore_weights.py /path/to/checkpoint-backup --check-only
+python reproduction/weights/restore_weights.py /path/to/checkpoint-backup
+```

@@ -1,0 +1,254 @@
+{
+  "purpose": "reproduced_Figure2_data_not_a_claim_of_paper_numeric_identity",
+  "architecture": "mnasnet",
+  "seed": 1005,
+  "precision": "W2A2",
+  "threshold": 0.4,
+  "probes_per_convolution": 20,
+  "aggregation": "abs(mean(z_H_z)) per convolution, then maximum within full hierarchical block prefix; saved min-max normalization with epsilon1e-8",
+  "source_run": "hma_mnasnet_seed1005_joint_full_budget_v1",
+  "blocks": [
+    {
+      "block_index": 0,
+      "unit": "model.layers.0",
+      "curvature_raw": 104.20837059020997,
+      "perturbation_raw": 0.2563425600528717,
+      "curvature_normalized": 0.03861883088747344,
+      "perturbation_normalized": 0.028700361202930885,
+      "hma_score": 0.03861883088747344,
+      "sensitive": false,
+      "category": "robust"
+    },
+    {
+      "block_index": 1,
+      "unit": "model.layers.3",
+      "curvature_raw": 1082.5310668945312,
+      "perturbation_raw": 1.6324717998504639,
+      "curvature_normalized": 0.4011777937420667,
+      "perturbation_normalized": 0.18278783592159897,
+      "hma_score": 0.4011777937420667,
+      "sensitive": true,
+      "category": "curvature_only"
+    },
+    {
+      "block_index": 2,
+      "unit": "model.layers.6",
+      "curvature_raw": 93.2385066986084,
+      "perturbation_raw": 4.173751354217529,
+      "curvature_normalized": 0.03455348262332774,
+      "perturbation_normalized": 0.467339124973635,
+      "hma_score": 0.467339124973635,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 3,
+      "unit": "model.layers.8.0",
+      "curvature_raw": 602.64056930542,
+      "perturbation_raw": 5.939556121826172,
+      "curvature_normalized": 0.22333401913994785,
+      "perturbation_normalized": 0.665059215222586,
+      "hma_score": 0.665059215222586,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 4,
+      "unit": "model.layers.8.1",
+      "curvature_raw": 368.9269931793213,
+      "perturbation_raw": 5.74050760269165,
+      "curvature_normalized": 0.1367215424127818,
+      "perturbation_normalized": 0.6427714222065463,
+      "hma_score": 0.6427714222065463,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 5,
+      "unit": "model.layers.8.2",
+      "curvature_raw": 124.70712394714356,
+      "perturbation_raw": 8.930855751037598,
+      "curvature_normalized": 0.046215513234695735,
+      "perturbation_normalized": 0.9999999988802833,
+      "hma_score": 0.9999999988802833,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 6,
+      "unit": "model.layers.9.0",
+      "curvature_raw": 579.7575302124023,
+      "perturbation_raw": 5.3984527587890625,
+      "curvature_normalized": 0.21485373860279383,
+      "perturbation_normalized": 0.6044709736818202,
+      "hma_score": 0.6044709736818202,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 7,
+      "unit": "model.layers.9.1",
+      "curvature_raw": 115.93217687606811,
+      "perturbation_raw": 5.466676712036133,
+      "curvature_normalized": 0.04296358447825254,
+      "perturbation_normalized": 0.612110122947126,
+      "hma_score": 0.612110122947126,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 8,
+      "unit": "model.layers.9.2",
+      "curvature_raw": 67.15147762298584,
+      "perturbation_raw": 6.0763020515441895,
+      "curvature_normalized": 0.024885827726488608,
+      "perturbation_normalized": 0.6803708839081558,
+      "hma_score": 0.6803708839081558,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 9,
+      "unit": "model.layers.10.0",
+      "curvature_raw": 554.9246490478515,
+      "perturbation_raw": 3.9914193153381348,
+      "curvature_normalized": 0.20565086139906363,
+      "perturbation_normalized": 0.44692310399339313,
+      "hma_score": 0.44692310399339313,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 10,
+      "unit": "model.layers.10.1",
+      "curvature_raw": 164.4887466430664,
+      "perturbation_raw": 3.752546787261963,
+      "curvature_normalized": 0.06095828054428701,
+      "perturbation_normalized": 0.42017615060670743,
+      "hma_score": 0.42017615060670743,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 11,
+      "unit": "model.layers.10.2",
+      "curvature_raw": 277.90536098480226,
+      "perturbation_raw": 4.127988815307617,
+      "curvature_normalized": 0.10298961664796062,
+      "perturbation_normalized": 0.46221501754722766,
+      "hma_score": 0.46221501754722766,
+      "sensitive": true,
+      "category": "perturbation_only"
+    },
+    {
+      "block_index": 12,
+      "unit": "model.layers.11.0",
+      "curvature_raw": 639.7465515136719,
+      "perturbation_raw": 2.93973970413208,
+      "curvature_normalized": 0.2370852144009234,
+      "perturbation_normalized": 0.32916479262455195,
+      "hma_score": 0.32916479262455195,
+      "sensitive": false,
+      "category": "robust"
+    },
+    {
+      "block_index": 13,
+      "unit": "model.layers.11.1",
+      "curvature_raw": 460.6142295837402,
+      "perturbation_raw": 2.3975303173065186,
+      "curvature_normalized": 0.1707001360438649,
+      "perturbation_normalized": 0.26845270776470487,
+      "hma_score": 0.26845270776470487,
+      "sensitive": false,
+      "category": "robust"
+    },
+    {
+      "block_index": 14,
+      "unit": "model.layers.12.0",
+      "curvature_raw": 2698.382322692871,
+      "perturbation_raw": 2.1465868949890137,
+      "curvature_normalized": 0.9999999999962941,
+      "perturbation_normalized": 0.24035415631771145,
+      "hma_score": 0.9999999999962941,
+      "sensitive": true,
+      "category": "curvature_only"
+    },
+    {
+      "block_index": 15,
+      "unit": "model.layers.12.1",
+      "curvature_raw": 1196.615185546875,
+      "perturbation_raw": 2.0764973163604736,
+      "curvature_normalized": 0.4434565018748971,
+      "perturbation_normalized": 0.23250610988236664,
+      "hma_score": 0.4434565018748971,
+      "sensitive": true,
+      "category": "curvature_only"
+    },
+    {
+      "block_index": 16,
+      "unit": "model.layers.12.2",
+      "curvature_raw": 927.5324752807617,
+      "perturbation_raw": 3.020657539367676,
+      "curvature_normalized": 0.34373649259297184,
+      "perturbation_normalized": 0.33822529692209025,
+      "hma_score": 0.34373649259297184,
+      "sensitive": false,
+      "category": "robust"
+    },
+    {
+      "block_index": 17,
+      "unit": "model.layers.12.3",
+      "curvature_raw": 1101.6031593322755,
+      "perturbation_raw": 5.554309368133545,
+      "curvature_normalized": 0.40824576638526144,
+      "perturbation_normalized": 0.6219224968800612,
+      "hma_score": 0.6219224968800612,
+      "sensitive": true,
+      "category": "both"
+    },
+    {
+      "block_index": 18,
+      "unit": "model.layers.13.0",
+      "curvature_raw": 1678.6051055908204,
+      "perturbation_raw": 4.00535249710083,
+      "curvature_normalized": 0.6220783064978809,
+      "perturbation_normalized": 0.44848322547800434,
+      "hma_score": 0.6220783064978809,
+      "sensitive": true,
+      "category": "both"
+    },
+    {
+      "block_index": 19,
+      "unit": "model.layers.14",
+      "curvature_raw": 51.07176189422607,
+      "perturbation_raw": 0.15760603547096252,
+      "curvature_normalized": 0.018926807170552968,
+      "perturbation_normalized": 0.017644668688496817,
+      "hma_score": 0.018926807170552968,
+      "sensitive": false,
+      "category": "robust"
+    },
+    {
+      "block_index": 20,
+      "unit": "model.classifier.1",
+      "curvature_raw": 0.0,
+      "perturbation_raw": 2.447633960400708e-05,
+      "curvature_normalized": 0.0,
+      "perturbation_normalized": 0.0,
+      "hma_score": 0.0,
+      "sensitive": false,
+      "category": "robust"
+    }
+  ],
+  "required_Figure2_architectures": [
+    "resnet18",
+    "resnet50",
+    "mobilenetv2",
+    "mnasnet"
+  ],
+  "single_run_is_full_Figure2": false,
+  "source_audit_kind": "full_budget_joint_run",
+  "diagnosed_linear_units_with_zero_curvature": [
+    "model.classifier.1"
+  ]
+}

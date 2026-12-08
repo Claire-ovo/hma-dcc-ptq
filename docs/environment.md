@@ -1,38 +1,14 @@
 # Environment
 
-## Paper Environment
+The archived Linux x86-64 runs used NVIDIA GeForce RTX 4090 GPUs. The [group profile](../reproduction/environment/group.json) records Ubuntu 22.04.4, Python 3.10.19, PyTorch 2.5.1+cu121, torchvision 0.20.1+cu121, CUDA 12.1 and cuDNN 9.1.0. The [runtime profiles](../reproduction/environment/profiles/) record the software and hardware for individual runs. Some use Ubuntu 22.04.3, PyTorch 2.5.1+cu124 and torchvision 0.20.1+cu124. Consult the `environment` field of the run profile for the corresponding record when present.
 
-The paper reports the following environment and evaluation setup:
+| Environment | Install into a separate Python 3.10 environment |
+| --- | --- |
+| CUDA 12.1 | `python -m pip install -r reproduction/environment/requirements-runtime.txt` |
+| CUDA 12.4 | `python -m pip install -r reproduction/environment/requirements-runtime-cu124.txt` |
+| AdaRound with AIMET 2.6.0 | `python -m pip install -r reproduction/environment/requirements-adaround.txt` |
+| Earlier public entry points | `python -m pip install -r reproduction/environment/requirements-legacy.txt` |
 
-- Benchmark: ImageNet-1K classification.
-- Architectures: ResNet-18, ResNet-50, MobileNetV2, RegNetX-600MF, RegNetX-3.2GF, and MNASNet.
-- Calibration data: 1,024 unlabeled ImageNet training images.
-- Framework: PyTorch 2.5.1.
-- OS: Ubuntu 22.04.4.
-- CPU: Intel Core i9-10900X.
-- GPU: two NVIDIA GeForce RTX 4090 GPUs.
-- Evaluation metric: Top-1 accuracy on the ImageNet validation set.
-- Efficiency metrics: calibration FLOPs, peak GPU memory, and wall-clock calibration time.
+The [root requirements file](../requirements.txt) and [package locks](../reproduction/environment/locks/) preserve the archived inventories. Use the runtime install lists above for a fresh environment. Match the driver to the selected CUDA build. AdaRound has its own PyTorch 2.1.2+cu121 environment. ACIQ-Mix also requires the corresponding CUDA extension. See the [third-party guide](third_party.md).
 
-## Versions Still Required for Internal Archival
-
-The inherited original README only listed a lower bound, `python >= 3.7.13`. The source snapshot and paper text did not provide exact Python and CUDA versions.
-
-- Python: to be filled according to the archival environment.
-- CUDA: to be filled according to the archival environment.
-
-Before internal archiving, run the following command in the exact environment used for reproduction:
-
-```bash
-pip freeze > requirements-full.txt
-```
-
-Store `requirements-full.txt` in the internal archival package, not necessarily in the anonymous GitHub repository.
-
-## Public Requirements File
-
-`requirements.txt` lists the main dependencies needed by the public source tree. Only PyTorch is pinned to the version found in the paper. Other exact package versions should be recovered from the archival environment with `pip freeze`.
-
-## Baseline Result Sources
-
-Baselines mentioned in the paper include AdaRound, BRECQ, QDrop, PD-Quant, and CL-Calib. Results with plus/minus values are reproduced under the same setting as HMA-DCC. Results without plus/minus values are taken from the original papers.
+A CPU environment with PyTorch, NumPy, Matplotlib and scikit-learn can redraw the archived figure inputs. Use the versions listed in the selected runtime requirements, accounting for the platform-specific PyTorch build.

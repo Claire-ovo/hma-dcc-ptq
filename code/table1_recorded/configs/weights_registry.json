@@ -1,0 +1,26 @@
+[
+  {
+    "architecture": "resnet18",
+    "file": "resnet18_imagenet.pth.tar"
+  },
+  {
+    "architecture": "resnet50",
+    "file": "resnet50_imagenet.pth.tar"
+  },
+  {
+    "architecture": "mobilenetv2",
+    "file": "mobilenetv2.pth.tar"
+  },
+  {
+    "architecture": "regnetx_600mf",
+    "file": "regnet_600m.pth.tar"
+  },
+  {
+    "architecture": "regnetx_3200m",
+    "file": "regnet_3200m.pth.tar"
+  },
+  {
+    "architecture": "mnasnet",
+    "file": "mnasnet.pth.tar"
+  }
+]

@@ -1,0 +1,1016 @@
+{
+  "scope": "Table I baseline cells with reported numbers",
+  "seed_set": [
+    1005,
+    1029,
+    2023
+  ],
+  "cells": [
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "resnet18",
+      "precision": "W2A2",
+      "case_id": "table1.qdrop.resnet18.w2a2",
+      "source": null
+    },
+    {
+      "method": "adaquant",
+      "label": "AdaQuant",
+      "architecture": "resnet18",
+      "precision": "W2A2",
+      "case_id": "table1.adaquant.resnet18.w2a2",
+      "source": "https://github.com/itayhubara/CalibTIP"
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "resnet18",
+      "precision": "W2A2",
+      "case_id": "table1.brecq.resnet18.w2a2",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "resnet18",
+      "precision": "W2A2",
+      "case_id": "table1.pd.resnet18.w2a2",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "resnet18",
+      "precision": "W2A2",
+      "case_id": "table1.cl.resnet18.w2a2",
+      "source": null
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "resnet18",
+      "precision": "W2A4",
+      "case_id": "table1.brecq.resnet18.w2a4",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "resnet18",
+      "precision": "W2A4",
+      "case_id": "table1.pd.resnet18.w2a4",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "resnet18",
+      "precision": "W2A4",
+      "case_id": "table1.cl.resnet18.w2a4",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "resnet18",
+      "precision": "W2A4",
+      "case_id": "table1.qdrop.resnet18.w2a4",
+      "source": null
+    },
+    {
+      "method": "lapq",
+      "label": "LAPQ",
+      "architecture": "resnet18",
+      "precision": "W2A4",
+      "case_id": "table1.lapq.resnet18.w2a4",
+      "source": "https://github.com/ynahshan/nn-quantization-pytorch/tree/master/lapq"
+    },
+    {
+      "method": "adaround",
+      "label": "AdaRound",
+      "architecture": "resnet18",
+      "precision": "W2A4",
+      "case_id": "table1.adaround.resnet18.w2a4",
+      "source": "https://github.com/qualcomm/aimet/blob/develop/Examples/torch/quantization/adaround.py"
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "resnet18",
+      "precision": "W4A2",
+      "case_id": "table1.brecq.resnet18.w4a2",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "resnet18",
+      "precision": "W4A2",
+      "case_id": "table1.pd.resnet18.w4a2",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "resnet18",
+      "precision": "W4A2",
+      "case_id": "table1.cl.resnet18.w4a2",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "resnet18",
+      "precision": "W4A2",
+      "case_id": "table1.qdrop.resnet18.w4a2",
+      "source": null
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "resnet18",
+      "precision": "W4A4",
+      "case_id": "table1.brecq.resnet18.w4a4",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "resnet18",
+      "precision": "W4A4",
+      "case_id": "table1.pd.resnet18.w4a4",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "resnet18",
+      "precision": "W4A4",
+      "case_id": "table1.cl.resnet18.w4a4",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "resnet18",
+      "precision": "W4A4",
+      "case_id": "table1.qdrop.resnet18.w4a4",
+      "source": null
+    },
+    {
+      "method": "aciq_mix",
+      "label": "ACIQ-Mix",
+      "architecture": "resnet18",
+      "precision": "W4A4",
+      "case_id": "table1.aciq_mix.resnet18.w4a4",
+      "source": "https://github.com/submission2019/cnn-quantization"
+    },
+    {
+      "method": "lapq",
+      "label": "LAPQ",
+      "architecture": "resnet18",
+      "precision": "W4A4",
+      "case_id": "table1.lapq.resnet18.w4a4",
+      "source": "https://github.com/ynahshan/nn-quantization-pytorch/tree/master/lapq"
+    },
+    {
+      "method": "bit_split",
+      "label": "Bit-Split",
+      "architecture": "resnet18",
+      "precision": "W4A4",
+      "case_id": "table1.bit_split.resnet18.w4a4",
+      "source": "https://github.com/peiswang/BitSplit"
+    },
+    {
+      "method": "adaround",
+      "label": "AdaRound",
+      "architecture": "resnet18",
+      "precision": "W4A4",
+      "case_id": "table1.adaround.resnet18.w4a4",
+      "source": "https://github.com/qualcomm/aimet/blob/develop/Examples/torch/quantization/adaround.py"
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "resnet50",
+      "precision": "W2A2",
+      "case_id": "table1.brecq.resnet50.w2a2",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "resnet50",
+      "precision": "W2A2",
+      "case_id": "table1.pd.resnet50.w2a2",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "resnet50",
+      "precision": "W2A2",
+      "case_id": "table1.cl.resnet50.w2a2",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "resnet50",
+      "precision": "W2A2",
+      "case_id": "table1.qdrop.resnet50.w2a2",
+      "source": null
+    },
+    {
+      "method": "adaquant",
+      "label": "AdaQuant",
+      "architecture": "resnet50",
+      "precision": "W2A2",
+      "case_id": "table1.adaquant.resnet50.w2a2",
+      "source": "https://github.com/itayhubara/CalibTIP"
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "resnet50",
+      "precision": "W2A4",
+      "case_id": "table1.brecq.resnet50.w2a4",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "resnet50",
+      "precision": "W2A4",
+      "case_id": "table1.pd.resnet50.w2a4",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "resnet50",
+      "precision": "W2A4",
+      "case_id": "table1.cl.resnet50.w2a4",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "resnet50",
+      "precision": "W2A4",
+      "case_id": "table1.qdrop.resnet50.w2a4",
+      "source": null
+    },
+    {
+      "method": "lapq",
+      "label": "LAPQ",
+      "architecture": "resnet50",
+      "precision": "W2A4",
+      "case_id": "table1.lapq.resnet50.w2a4",
+      "source": "https://github.com/ynahshan/nn-quantization-pytorch/tree/master/lapq"
+    },
+    {
+      "method": "adaround",
+      "label": "AdaRound",
+      "architecture": "resnet50",
+      "precision": "W2A4",
+      "case_id": "table1.adaround.resnet50.w2a4",
+      "source": "https://github.com/qualcomm/aimet/blob/develop/Examples/torch/quantization/adaround.py"
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "resnet50",
+      "precision": "W4A2",
+      "case_id": "table1.brecq.resnet50.w4a2",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "resnet50",
+      "precision": "W4A2",
+      "case_id": "table1.pd.resnet50.w4a2",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "resnet50",
+      "precision": "W4A2",
+      "case_id": "table1.cl.resnet50.w4a2",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "resnet50",
+      "precision": "W4A2",
+      "case_id": "table1.qdrop.resnet50.w4a2",
+      "source": null
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "resnet50",
+      "precision": "W4A4",
+      "case_id": "table1.brecq.resnet50.w4a4",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "resnet50",
+      "precision": "W4A4",
+      "case_id": "table1.pd.resnet50.w4a4",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "resnet50",
+      "precision": "W4A4",
+      "case_id": "table1.cl.resnet50.w4a4",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "resnet50",
+      "precision": "W4A4",
+      "case_id": "table1.qdrop.resnet50.w4a4",
+      "source": null
+    },
+    {
+      "method": "aciq_mix",
+      "label": "ACIQ-Mix",
+      "architecture": "resnet50",
+      "precision": "W4A4",
+      "case_id": "table1.aciq_mix.resnet50.w4a4",
+      "source": "https://github.com/submission2019/cnn-quantization"
+    },
+    {
+      "method": "lapq",
+      "label": "LAPQ",
+      "architecture": "resnet50",
+      "precision": "W4A4",
+      "case_id": "table1.lapq.resnet50.w4a4",
+      "source": "https://github.com/ynahshan/nn-quantization-pytorch/tree/master/lapq"
+    },
+    {
+      "method": "bit_split",
+      "label": "Bit-Split",
+      "architecture": "resnet50",
+      "precision": "W4A4",
+      "case_id": "table1.bit_split.resnet50.w4a4",
+      "source": "https://github.com/peiswang/BitSplit"
+    },
+    {
+      "method": "adaround",
+      "label": "AdaRound",
+      "architecture": "resnet50",
+      "precision": "W4A4",
+      "case_id": "table1.adaround.resnet50.w4a4",
+      "source": "https://github.com/qualcomm/aimet/blob/develop/Examples/torch/quantization/adaround.py"
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "mobilenetv2",
+      "precision": "W2A2",
+      "case_id": "table1.brecq.mobilenetv2.w2a2",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "mobilenetv2",
+      "precision": "W2A2",
+      "case_id": "table1.pd.mobilenetv2.w2a2",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "mobilenetv2",
+      "precision": "W2A2",
+      "case_id": "table1.cl.mobilenetv2.w2a2",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "mobilenetv2",
+      "precision": "W2A2",
+      "case_id": "table1.qdrop.mobilenetv2.w2a2",
+      "source": null
+    },
+    {
+      "method": "adaquant",
+      "label": "AdaQuant",
+      "architecture": "mobilenetv2",
+      "precision": "W2A2",
+      "case_id": "table1.adaquant.mobilenetv2.w2a2",
+      "source": "https://github.com/itayhubara/CalibTIP"
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "mobilenetv2",
+      "precision": "W2A4",
+      "case_id": "table1.brecq.mobilenetv2.w2a4",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "mobilenetv2",
+      "precision": "W2A4",
+      "case_id": "table1.pd.mobilenetv2.w2a4",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "mobilenetv2",
+      "precision": "W2A4",
+      "case_id": "table1.cl.mobilenetv2.w2a4",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "mobilenetv2",
+      "precision": "W2A4",
+      "case_id": "table1.qdrop.mobilenetv2.w2a4",
+      "source": null
+    },
+    {
+      "method": "lapq",
+      "label": "LAPQ",
+      "architecture": "mobilenetv2",
+      "precision": "W2A4",
+      "case_id": "table1.lapq.mobilenetv2.w2a4",
+      "source": "https://github.com/ynahshan/nn-quantization-pytorch/tree/master/lapq"
+    },
+    {
+      "method": "adaround",
+      "label": "AdaRound",
+      "architecture": "mobilenetv2",
+      "precision": "W2A4",
+      "case_id": "table1.adaround.mobilenetv2.w2a4",
+      "source": "https://github.com/qualcomm/aimet/blob/develop/Examples/torch/quantization/adaround.py"
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "mobilenetv2",
+      "precision": "W4A2",
+      "case_id": "table1.brecq.mobilenetv2.w4a2",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "mobilenetv2",
+      "precision": "W4A2",
+      "case_id": "table1.pd.mobilenetv2.w4a2",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "mobilenetv2",
+      "precision": "W4A2",
+      "case_id": "table1.cl.mobilenetv2.w4a2",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "mobilenetv2",
+      "precision": "W4A2",
+      "case_id": "table1.qdrop.mobilenetv2.w4a2",
+      "source": null
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "mobilenetv2",
+      "precision": "W4A4",
+      "case_id": "table1.brecq.mobilenetv2.w4a4",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "mobilenetv2",
+      "precision": "W4A4",
+      "case_id": "table1.pd.mobilenetv2.w4a4",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "mobilenetv2",
+      "precision": "W4A4",
+      "case_id": "table1.cl.mobilenetv2.w4a4",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "mobilenetv2",
+      "precision": "W4A4",
+      "case_id": "table1.qdrop.mobilenetv2.w4a4",
+      "source": null
+    },
+    {
+      "method": "lapq",
+      "label": "LAPQ",
+      "architecture": "mobilenetv2",
+      "precision": "W4A4",
+      "case_id": "table1.lapq.mobilenetv2.w4a4",
+      "source": "https://github.com/ynahshan/nn-quantization-pytorch/tree/master/lapq"
+    },
+    {
+      "method": "adaround",
+      "label": "AdaRound",
+      "architecture": "mobilenetv2",
+      "precision": "W4A4",
+      "case_id": "table1.adaround.mobilenetv2.w4a4",
+      "source": "https://github.com/qualcomm/aimet/blob/develop/Examples/torch/quantization/adaround.py"
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "regnetx_600mf",
+      "precision": "W2A2",
+      "case_id": "table1.brecq.regnetx_600mf.w2a2",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "regnetx_600mf",
+      "precision": "W2A2",
+      "case_id": "table1.pd.regnetx_600mf.w2a2",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "regnetx_600mf",
+      "precision": "W2A2",
+      "case_id": "table1.cl.regnetx_600mf.w2a2",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "regnetx_600mf",
+      "precision": "W2A2",
+      "case_id": "table1.qdrop.regnetx_600mf.w2a2",
+      "source": null
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "regnetx_600mf",
+      "precision": "W2A4",
+      "case_id": "table1.brecq.regnetx_600mf.w2a4",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "regnetx_600mf",
+      "precision": "W2A4",
+      "case_id": "table1.pd.regnetx_600mf.w2a4",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "regnetx_600mf",
+      "precision": "W2A4",
+      "case_id": "table1.cl.regnetx_600mf.w2a4",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "regnetx_600mf",
+      "precision": "W2A4",
+      "case_id": "table1.qdrop.regnetx_600mf.w2a4",
+      "source": null
+    },
+    {
+      "method": "lapq",
+      "label": "LAPQ",
+      "architecture": "regnetx_600mf",
+      "precision": "W2A4",
+      "case_id": "table1.lapq.regnetx_600mf.w2a4",
+      "source": "https://github.com/ynahshan/nn-quantization-pytorch/tree/master/lapq"
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "regnetx_600mf",
+      "precision": "W4A2",
+      "case_id": "table1.brecq.regnetx_600mf.w4a2",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "regnetx_600mf",
+      "precision": "W4A2",
+      "case_id": "table1.pd.regnetx_600mf.w4a2",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "regnetx_600mf",
+      "precision": "W4A2",
+      "case_id": "table1.cl.regnetx_600mf.w4a2",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "regnetx_600mf",
+      "precision": "W4A2",
+      "case_id": "table1.qdrop.regnetx_600mf.w4a2",
+      "source": null
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "regnetx_600mf",
+      "precision": "W4A4",
+      "case_id": "table1.brecq.regnetx_600mf.w4a4",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "regnetx_600mf",
+      "precision": "W4A4",
+      "case_id": "table1.pd.regnetx_600mf.w4a4",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "regnetx_600mf",
+      "precision": "W4A4",
+      "case_id": "table1.cl.regnetx_600mf.w4a4",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "regnetx_600mf",
+      "precision": "W4A4",
+      "case_id": "table1.qdrop.regnetx_600mf.w4a4",
+      "source": null
+    },
+    {
+      "method": "lapq",
+      "label": "LAPQ",
+      "architecture": "regnetx_600mf",
+      "precision": "W4A4",
+      "case_id": "table1.lapq.regnetx_600mf.w4a4",
+      "source": "https://github.com/ynahshan/nn-quantization-pytorch/tree/master/lapq"
+    },
+    {
+      "method": "adaround",
+      "label": "AdaRound",
+      "architecture": "regnetx_600mf",
+      "precision": "W4A4",
+      "case_id": "table1.adaround.regnetx_600mf.w4a4",
+      "source": "https://github.com/qualcomm/aimet/blob/develop/Examples/torch/quantization/adaround.py"
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "regnetx_3200m",
+      "precision": "W2A2",
+      "case_id": "table1.brecq.regnetx_3200m.w2a2",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "regnetx_3200m",
+      "precision": "W2A2",
+      "case_id": "table1.pd.regnetx_3200m.w2a2",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "regnetx_3200m",
+      "precision": "W2A2",
+      "case_id": "table1.cl.regnetx_3200m.w2a2",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "regnetx_3200m",
+      "precision": "W2A2",
+      "case_id": "table1.qdrop.regnetx_3200m.w2a2",
+      "source": null
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "regnetx_3200m",
+      "precision": "W2A4",
+      "case_id": "table1.brecq.regnetx_3200m.w2a4",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "regnetx_3200m",
+      "precision": "W2A4",
+      "case_id": "table1.pd.regnetx_3200m.w2a4",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "regnetx_3200m",
+      "precision": "W2A4",
+      "case_id": "table1.cl.regnetx_3200m.w2a4",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "regnetx_3200m",
+      "precision": "W2A4",
+      "case_id": "table1.qdrop.regnetx_3200m.w2a4",
+      "source": null
+    },
+    {
+      "method": "lapq",
+      "label": "LAPQ",
+      "architecture": "regnetx_3200m",
+      "precision": "W2A4",
+      "case_id": "table1.lapq.regnetx_3200m.w2a4",
+      "source": "https://github.com/ynahshan/nn-quantization-pytorch/tree/master/lapq"
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "regnetx_3200m",
+      "precision": "W4A2",
+      "case_id": "table1.brecq.regnetx_3200m.w4a2",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "regnetx_3200m",
+      "precision": "W4A2",
+      "case_id": "table1.pd.regnetx_3200m.w4a2",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "regnetx_3200m",
+      "precision": "W4A2",
+      "case_id": "table1.cl.regnetx_3200m.w4a2",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "regnetx_3200m",
+      "precision": "W4A2",
+      "case_id": "table1.qdrop.regnetx_3200m.w4a2",
+      "source": null
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "regnetx_3200m",
+      "precision": "W4A4",
+      "case_id": "table1.brecq.regnetx_3200m.w4a4",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "regnetx_3200m",
+      "precision": "W4A4",
+      "case_id": "table1.pd.regnetx_3200m.w4a4",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "regnetx_3200m",
+      "precision": "W4A4",
+      "case_id": "table1.cl.regnetx_3200m.w4a4",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "regnetx_3200m",
+      "precision": "W4A4",
+      "case_id": "table1.qdrop.regnetx_3200m.w4a4",
+      "source": null
+    },
+    {
+      "method": "lapq",
+      "label": "LAPQ",
+      "architecture": "regnetx_3200m",
+      "precision": "W4A4",
+      "case_id": "table1.lapq.regnetx_3200m.w4a4",
+      "source": "https://github.com/ynahshan/nn-quantization-pytorch/tree/master/lapq"
+    },
+    {
+      "method": "adaround",
+      "label": "AdaRound",
+      "architecture": "regnetx_3200m",
+      "precision": "W4A4",
+      "case_id": "table1.adaround.regnetx_3200m.w4a4",
+      "source": "https://github.com/qualcomm/aimet/blob/develop/Examples/torch/quantization/adaround.py"
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "mnasnet",
+      "precision": "W2A2",
+      "case_id": "table1.brecq.mnasnet.w2a2",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "mnasnet",
+      "precision": "W2A2",
+      "case_id": "table1.pd.mnasnet.w2a2",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "mnasnet",
+      "precision": "W2A2",
+      "case_id": "table1.cl.mnasnet.w2a2",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "mnasnet",
+      "precision": "W2A2",
+      "case_id": "table1.qdrop.mnasnet.w2a2",
+      "source": null
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "mnasnet",
+      "precision": "W2A4",
+      "case_id": "table1.brecq.mnasnet.w2a4",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "mnasnet",
+      "precision": "W2A4",
+      "case_id": "table1.pd.mnasnet.w2a4",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "mnasnet",
+      "precision": "W2A4",
+      "case_id": "table1.cl.mnasnet.w2a4",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "mnasnet",
+      "precision": "W2A4",
+      "case_id": "table1.qdrop.mnasnet.w2a4",
+      "source": null
+    },
+    {
+      "method": "lapq",
+      "label": "LAPQ",
+      "architecture": "mnasnet",
+      "precision": "W2A4",
+      "case_id": "table1.lapq.mnasnet.w2a4",
+      "source": "https://github.com/ynahshan/nn-quantization-pytorch/tree/master/lapq"
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "mnasnet",
+      "precision": "W4A2",
+      "case_id": "table1.brecq.mnasnet.w4a2",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "mnasnet",
+      "precision": "W4A2",
+      "case_id": "table1.pd.mnasnet.w4a2",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "mnasnet",
+      "precision": "W4A2",
+      "case_id": "table1.cl.mnasnet.w4a2",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "mnasnet",
+      "precision": "W4A2",
+      "case_id": "table1.qdrop.mnasnet.w4a2",
+      "source": null
+    },
+    {
+      "method": "brecq",
+      "label": "BRECQ",
+      "architecture": "mnasnet",
+      "precision": "W4A4",
+      "case_id": "table1.brecq.mnasnet.w4a4",
+      "source": null
+    },
+    {
+      "method": "pd",
+      "label": "PD-Quant",
+      "architecture": "mnasnet",
+      "precision": "W4A4",
+      "case_id": "table1.pd.mnasnet.w4a4",
+      "source": null
+    },
+    {
+      "method": "cl",
+      "label": "CL-Calib",
+      "architecture": "mnasnet",
+      "precision": "W4A4",
+      "case_id": "table1.cl.mnasnet.w4a4",
+      "source": null
+    },
+    {
+      "method": "qdrop",
+      "label": "QDrop",
+      "architecture": "mnasnet",
+      "precision": "W4A4",
+      "case_id": "table1.qdrop.mnasnet.w4a4",
+      "source": null
+    },
+    {
+      "method": "lapq",
+      "label": "LAPQ",
+      "architecture": "mnasnet",
+      "precision": "W4A4",
+      "case_id": "table1.lapq.mnasnet.w4a4",
+      "source": "https://github.com/ynahshan/nn-quantization-pytorch/tree/master/lapq"
+    },
+    {
+      "method": "adaround",
+      "label": "AdaRound",
+      "architecture": "mnasnet",
+      "precision": "W4A4",
+      "case_id": "table1.adaround.mnasnet.w4a4",
+      "source": "https://github.com/qualcomm/aimet/blob/develop/Examples/torch/quantization/adaround.py"
+    }
+  ],
+  "verified_reuse": {
+    "FORMAL_TableI_BRECQ_R18_W2A2_seed1005_v1": "cloud2/engineering_tests/brecq_resnet18_w2a2_seed1005_joint_full_budget_v1",
+    "FORMAL_TableI_BRECQ_R18_W4A4_seed2023_v1": "cloud2/engineering_tests/brecq_resnet18_w4a4_seed2023_joint_full_budget_v1",
+    "FORMAL_TableI_PD_R18_W2A2_seed1005_v1": "cloud2/engineering_tests/pd_resnet18_w2a2_seed1005_joint_full_budget_v1",
+    "FORMAL_TableI_CL_R18_W2A2_seed1005_v1": "cloud2/engineering_tests/cl_resnet18_w2a2_seed1005_joint_full_budget_v1"
+  },
+  "dispatch_hosts": {
+    "qdrop": [
+      "cloud"
+    ],
+    "adaquant": [
+      "cloud"
+    ]
+  }
+}

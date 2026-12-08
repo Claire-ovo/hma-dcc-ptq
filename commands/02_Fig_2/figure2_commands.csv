@@ -1,0 +1,5 @@
+experiment_id,architecture,seed,command_type,run_id,reference_top1,command,parameters,note
+figure2.mnasnet,mnasnet,1005,recorded-command,02_hmadcc_mnasnet_seed1005,,python code/run_table.py --experiment figure2.mnasnet --seed 1005,reproduction/configs/run_profiles.json,
+figure2.mobilenetv2,mobilenetv2,1005,recorded-command,02_hmadcc_mobilenetv2_seed1005,,python code/run_table.py --experiment figure2.mobilenetv2 --seed 1005,reproduction/configs/run_profiles.json,
+figure2.resnet18,resnet18,1005,recorded-command,02_hmadcc_resnet18_seed1005,,python code/run_table.py --experiment figure2.resnet18 --seed 1005,reproduction/configs/run_profiles.json,
+figure2.resnet50,resnet50,1005,recorded-command,02_hmadcc_resnet50_seed1005,,python code/run_table.py --experiment figure2.resnet50 --seed 1005,reproduction/configs/run_profiles.json,

@@ -1,0 +1,26 @@
+{
+  "allow_head_off": false,
+  "allow_nondefault_budgets": true,
+  "allowed_routing": [
+    "hma",
+    "random",
+    "uniform"
+  ],
+  "name": "TableVI_matched_budget",
+  "note": "Table VI matched-budget control: uniform / random / HMA routing with block reconstruction and InfoNCE off (same-k, 20k/5k budgets); the HMA+InfoNCE row is the main Table I W2A2 run",
+  "purpose": "reviewed_ablation_protocol",
+  "settings": {
+    "activation_lr": 4e-05,
+    "b_end": 2,
+    "b_start": 20,
+    "batch_size": 64,
+    "bn_iters": 500,
+    "calibration_samples": 1024,
+    "hessian_samples": 20,
+    "hma_threshold": 0.4,
+    "input_prob": 0.5,
+    "rounding_weight": 0.01,
+    "warmup": 0.2,
+    "weight_lr": 0.003
+  }
+}

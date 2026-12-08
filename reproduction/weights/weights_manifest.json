@@ -1,0 +1,44 @@
+[
+  {
+    "file": "mnasnet.pth.tar",
+    "relative_path": "reproduction/weights/mnasnet.pth.tar",
+    "bytes": 50229412,
+    "sha256": "1327fd7bf956fec99413c6a76e3f8c931150d00020855ae72b1cc11610c57a37",
+    "crc32": "e8207237"
+  },
+  {
+    "file": "mobilenetv2.pth.tar",
+    "relative_path": "reproduction/weights/mobilenetv2.pth.tar",
+    "bytes": 28262414,
+    "sha256": "d38927ff896267bb60d00004ace0e03eacfedd0048ae43738a81c6793f32e910",
+    "crc32": "5806775e"
+  },
+  {
+    "file": "regnet_3200m.pth.tar",
+    "relative_path": "reproduction/weights/regnet_3200m.pth.tar",
+    "bytes": 61519152,
+    "sha256": "e6e76f2358bbf37b5ed09462dc1000e54872e24e518215d62f1a07a5a3ca53ed",
+    "crc32": "796543f1"
+  },
+  {
+    "file": "regnet_600m.pth.tar",
+    "relative_path": "reproduction/weights/regnet_600m.pth.tar",
+    "bytes": 24971427,
+    "sha256": "e10dc2fd7e861097f3c1ec8a20367167d021573a9b6cf36d0fe93b75d66ea04a",
+    "crc32": "e0a78e33"
+  },
+  {
+    "file": "resnet18_imagenet.pth.tar",
+    "relative_path": "reproduction/weights/resnet18_imagenet.pth.tar",
+    "bytes": 46818633,
+    "sha256": "a94c0731d0c606113de22ab3c7afce88733bd4f904ebdae50dcb35626fc52886",
+    "crc32": "bd953af5"
+  },
+  {
+    "file": "resnet50_imagenet.pth.tar",
+    "relative_path": "reproduction/weights/resnet50_imagenet.pth.tar",
+    "bytes": 102498828,
+    "sha256": "b77cdd25c3f1c1388ded721bb3dec276b792765fc774b88816ca0a7839aec236",
+    "crc32": "e86e3df7"
+  }
+]

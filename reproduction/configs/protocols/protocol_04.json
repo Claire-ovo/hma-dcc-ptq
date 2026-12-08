@@ -1,0 +1,30 @@
+{
+  "allow_head_off": false,
+  "allow_nondefault_budgets": false,
+  "allowed_routing": [
+    "hma"
+  ],
+  "name": "TableIX_data_sweep",
+  "note": "Calibration-set size sweep 512/256/128 with the reported independent data-sweep timing procedure; budgets, layer policy and InfoNCE stay at the main settings",
+  "purpose": "reviewed_ablation_protocol",
+  "settings": {
+    "activation_lr": 4e-05,
+    "b_end": 2,
+    "b_start": 20,
+    "batch_size": 64,
+    "bn_iters": 500,
+    "calibration_samples": [
+      512,
+      256,
+      128
+    ],
+    "hessian_samples": 20,
+    "hma_threshold": 0.4,
+    "input_prob": 0.5,
+    "iters_robust": 5000,
+    "iters_sensitive": 20000,
+    "rounding_weight": 0.01,
+    "warmup": 0.2,
+    "weight_lr": 0.003
+  }
+}

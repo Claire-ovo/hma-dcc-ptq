@@ -1,0 +1,284 @@
+{
+  "status": "six_thresholds_and_independent_reloads_verified",
+  "sweep": "sweep",
+  "replay_scope": "six separate processes after the uninterrupted calibration sweep",
+  "reproduced_legacy_plot_coordinates": false,
+  "results": [
+    {
+      "threshold": 0.2,
+      "quantized_top1": 52.376,
+      "fp32_top1": 71.0,
+      "phase2_wall_seconds": 4978.926215997199,
+      "phase2_peak_allocated_MiB": 10287.54541015625,
+      "legacy_THOP_estimate_FLOPs": 24518983680000.0,
+      "phase2_resource": {
+        "phases": [
+          "phase2_calibration"
+        ],
+        "synchronized_segment_seconds": 4978.926431237953,
+        "elapsed_between_boundary_timestamps_seconds": 4978.92647603,
+        "peak_allocated_MiB": 10287.54541015625,
+        "peak_reserved_MiB": 10954.0,
+        "covered_FLOPs": 54713006854299648,
+        "counter": "PyTorch flop_registry formulas, global TorchDispatchMode instrumentation",
+        "complete_operator_coverage_claimed": false,
+        "timing_includes_in_run_logging_and_counter_overhead": true
+      },
+      "preceding_rng_exact": true,
+      "route": {
+        "model.conv1": true,
+        "model.layer1.0": true,
+        "model.layer1.1": false,
+        "model.layer2.0": true,
+        "model.layer2.1": false,
+        "model.layer3.0": true,
+        "model.layer3.1": false,
+        "model.layer4.0": true,
+        "model.layer4.1": true
+      },
+      "unit_budgets": {
+        "model.conv1": 20000,
+        "model.layer1.0": 20000,
+        "model.layer1.1": 5000,
+        "model.layer2.0": 20000,
+        "model.layer2.1": 5000,
+        "model.layer3.0": 20000,
+        "model.layer3.1": 5000,
+        "model.layer4.0": 20000,
+        "model.layer4.1": 20000
+      },
+      "main_steps": 135000,
+      "bn_steps": 72000
+    },
+    {
+      "threshold": 0.3,
+      "quantized_top1": 52.684,
+      "fp32_top1": 71.0,
+      "phase2_wall_seconds": 4414.311572785024,
+      "phase2_peak_allocated_MiB": 10698.89111328125,
+      "legacy_THOP_estimate_FLOPs": 37059297280000.0,
+      "phase2_resource": {
+        "phases": [
+          "phase2_calibration"
+        ],
+        "synchronized_segment_seconds": 4414.312157274224,
+        "elapsed_between_boundary_timestamps_seconds": 4414.312213498,
+        "peak_allocated_MiB": 10698.89111328125,
+        "peak_reserved_MiB": 11822.0,
+        "covered_FLOPs": 49545306395082752,
+        "counter": "PyTorch flop_registry formulas, global TorchDispatchMode instrumentation",
+        "complete_operator_coverage_claimed": false,
+        "timing_includes_in_run_logging_and_counter_overhead": true
+      },
+      "preceding_rng_exact": true,
+      "route": {
+        "model.conv1": false,
+        "model.layer1.0": true,
+        "model.layer1.1": false,
+        "model.layer2.0": true,
+        "model.layer2.1": false,
+        "model.layer3.0": true,
+        "model.layer3.1": false,
+        "model.layer4.0": true,
+        "model.layer4.1": true
+      },
+      "unit_budgets": {
+        "model.conv1": 5000,
+        "model.layer1.0": 20000,
+        "model.layer1.1": 5000,
+        "model.layer2.0": 20000,
+        "model.layer2.1": 5000,
+        "model.layer3.0": 20000,
+        "model.layer3.1": 5000,
+        "model.layer4.0": 20000,
+        "model.layer4.1": 20000
+      },
+      "main_steps": 120000,
+      "bn_steps": 72000
+    },
+    {
+      "threshold": 0.4,
+      "quantized_top1": 52.78,
+      "fp32_top1": 71.0,
+      "phase2_wall_seconds": 4405.1950715221465,
+      "phase2_peak_allocated_MiB": 10700.18603515625,
+      "legacy_THOP_estimate_FLOPs": 37059297280000.0,
+      "phase2_resource": {
+        "phases": [
+          "phase2_calibration"
+        ],
+        "synchronized_segment_seconds": 4405.195344479987,
+        "elapsed_between_boundary_timestamps_seconds": 4405.195402933,
+        "peak_allocated_MiB": 10700.18603515625,
+        "peak_reserved_MiB": 11704.0,
+        "covered_FLOPs": 49545306395082752,
+        "counter": "PyTorch flop_registry formulas, global TorchDispatchMode instrumentation",
+        "complete_operator_coverage_claimed": false,
+        "timing_includes_in_run_logging_and_counter_overhead": true
+      },
+      "preceding_rng_exact": true,
+      "route": {
+        "model.conv1": false,
+        "model.layer1.0": true,
+        "model.layer1.1": false,
+        "model.layer2.0": true,
+        "model.layer2.1": false,
+        "model.layer3.0": true,
+        "model.layer3.1": false,
+        "model.layer4.0": true,
+        "model.layer4.1": true
+      },
+      "unit_budgets": {
+        "model.conv1": 5000,
+        "model.layer1.0": 20000,
+        "model.layer1.1": 5000,
+        "model.layer2.0": 20000,
+        "model.layer2.1": 5000,
+        "model.layer3.0": 20000,
+        "model.layer3.1": 5000,
+        "model.layer4.0": 20000,
+        "model.layer4.1": 20000
+      },
+      "main_steps": 120000,
+      "bn_steps": 72000
+    },
+    {
+      "threshold": 0.5,
+      "quantized_top1": 52.486,
+      "fp32_top1": 71.0,
+      "phase2_wall_seconds": 4115.852069277782,
+      "phase2_peak_allocated_MiB": 10876.2470703125,
+      "legacy_THOP_estimate_FLOPs": 44590039040000.0,
+      "phase2_resource": {
+        "phases": [
+          "phase2_calibration"
+        ],
+        "synchronized_segment_seconds": 4115.852287097834,
+        "elapsed_between_boundary_timestamps_seconds": 4115.852330459,
+        "peak_allocated_MiB": 10876.2470703125,
+        "peak_reserved_MiB": 11906.0,
+        "covered_FLOPs": 46829470348779520,
+        "counter": "PyTorch flop_registry formulas, global TorchDispatchMode instrumentation",
+        "complete_operator_coverage_claimed": false,
+        "timing_includes_in_run_logging_and_counter_overhead": true
+      },
+      "preceding_rng_exact": true,
+      "route": {
+        "model.conv1": false,
+        "model.layer1.0": true,
+        "model.layer1.1": false,
+        "model.layer2.0": true,
+        "model.layer2.1": false,
+        "model.layer3.0": false,
+        "model.layer3.1": false,
+        "model.layer4.0": true,
+        "model.layer4.1": true
+      },
+      "unit_budgets": {
+        "model.conv1": 5000,
+        "model.layer1.0": 20000,
+        "model.layer1.1": 5000,
+        "model.layer2.0": 20000,
+        "model.layer2.1": 5000,
+        "model.layer3.0": 5000,
+        "model.layer3.1": 5000,
+        "model.layer4.0": 20000,
+        "model.layer4.1": 20000
+      },
+      "main_steps": 105000,
+      "bn_steps": 72000
+    },
+    {
+      "threshold": 0.6,
+      "quantized_top1": 52.29,
+      "fp32_top1": 71.0,
+      "phase2_wall_seconds": 4118.128356921952,
+      "phase2_peak_allocated_MiB": 10699.04541015625,
+      "legacy_THOP_estimate_FLOPs": 44590039040000.0,
+      "phase2_resource": {
+        "phases": [
+          "phase2_calibration"
+        ],
+        "synchronized_segment_seconds": 4118.128583576065,
+        "elapsed_between_boundary_timestamps_seconds": 4118.128626314,
+        "peak_allocated_MiB": 10699.04541015625,
+        "peak_reserved_MiB": 11906.0,
+        "covered_FLOPs": 46829470348779520,
+        "counter": "PyTorch flop_registry formulas, global TorchDispatchMode instrumentation",
+        "complete_operator_coverage_claimed": false,
+        "timing_includes_in_run_logging_and_counter_overhead": true
+      },
+      "preceding_rng_exact": true,
+      "route": {
+        "model.conv1": false,
+        "model.layer1.0": true,
+        "model.layer1.1": false,
+        "model.layer2.0": true,
+        "model.layer2.1": false,
+        "model.layer3.0": false,
+        "model.layer3.1": false,
+        "model.layer4.0": true,
+        "model.layer4.1": true
+      },
+      "unit_budgets": {
+        "model.conv1": 5000,
+        "model.layer1.0": 20000,
+        "model.layer1.1": 5000,
+        "model.layer2.0": 20000,
+        "model.layer2.1": 5000,
+        "model.layer3.0": 5000,
+        "model.layer3.1": 5000,
+        "model.layer4.0": 20000,
+        "model.layer4.1": 20000
+      },
+      "main_steps": 105000,
+      "bn_steps": 72000
+    },
+    {
+      "threshold": 0.8,
+      "quantized_top1": 52.432,
+      "fp32_top1": 71.0,
+      "phase2_wall_seconds": 4141.538065251196,
+      "phase2_peak_allocated_MiB": 10702.46728515625,
+      "legacy_THOP_estimate_FLOPs": 44590039040000.0,
+      "phase2_resource": {
+        "phases": [
+          "phase2_calibration"
+        ],
+        "synchronized_segment_seconds": 4141.538286054041,
+        "elapsed_between_boundary_timestamps_seconds": 4141.538328097,
+        "peak_allocated_MiB": 10702.46728515625,
+        "peak_reserved_MiB": 12100.0,
+        "covered_FLOPs": 46829470348779520,
+        "counter": "PyTorch flop_registry formulas, global TorchDispatchMode instrumentation",
+        "complete_operator_coverage_claimed": false,
+        "timing_includes_in_run_logging_and_counter_overhead": true
+      },
+      "preceding_rng_exact": true,
+      "route": {
+        "model.conv1": false,
+        "model.layer1.0": true,
+        "model.layer1.1": false,
+        "model.layer2.0": true,
+        "model.layer2.1": false,
+        "model.layer3.0": false,
+        "model.layer3.1": false,
+        "model.layer4.0": true,
+        "model.layer4.1": true
+      },
+      "unit_budgets": {
+        "model.conv1": 5000,
+        "model.layer1.0": 20000,
+        "model.layer1.1": 5000,
+        "model.layer2.0": 20000,
+        "model.layer2.1": 5000,
+        "model.layer3.0": 5000,
+        "model.layer3.1": 5000,
+        "model.layer4.0": 20000,
+        "model.layer4.1": 20000
+      },
+      "main_steps": 105000,
+      "bn_steps": 72000
+    }
+  ]
+}

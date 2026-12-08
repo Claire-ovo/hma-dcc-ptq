@@ -43,3 +43,23 @@ alpha_distribution.pdf
 *.tar
 *.tar.gz
 *.rar
+
+# Public reproduction inputs and numeric figure data
+!/results/
+!/reproduction/weights/
+!/reproduction/sources/*.tar.gz
+!/results/12_Fig_4/intermediate/paired_gap_features.pt
+/code/table1_upstream/aciq_cuda121_sm89/
+/code/table1_upstream/aciq_mix/*
+!/code/table1_upstream/aciq_mix/SOURCE_COMMIT
+/code/table1_upstream/lapq/*
+!/code/table1_upstream/lapq/SOURCE_COMMIT
+
+# Local credentials, manuscripts and internal attachments
+.DS_Store
+.env
+.env.*
+*.pdf
+*.tex
+*.docx
+*.so
